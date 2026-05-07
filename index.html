@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RoboEdu — Білім беру Робототехникасы</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1e293b;line-height:1.6}
+.page{display:none}.page.active{display:block}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3b82f6;border-radius:3px}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(15,23,42,0.96);backdrop-filter:blur(12px);height:60px;display:flex;align-items:center;padding:0 32px;gap:16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-brand{font-size:1.1rem;font-weight:800;color:#fff;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand-dot{width:28px;height:28px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff}
+.btn{padding:8px 18px;border-radius:8px;font-family:'Inter',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.4)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,.5)}
+.btn-outline{background:#fff;color:#1d4ed8;border:1.5px solid #3b82f6}
+.btn-outline:hover{background:#eff6ff}
+
+/* LANDING */
+#pg-landing{min-height:100vh;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#0f172a 100%);position:relative;overflow:hidden}
+.land-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+.hero{max-width:1100px;margin:0 auto;padding:130px 32px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.4);border-radius:20px;padding:4px 14px;font-size:.75rem;font-weight:600;color:#93c5fd;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+.hero-title{font-size:3rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:18px}
+.hero-title span{color:#60a5fa}
+.hero-sub{font-size:.97rem;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:12px;margin-bottom:40px}
+.hero-stats{display:flex;gap:28px}
+.hstat{border-left:2px solid rgba(59,130,246,.5);padding-left:14px}
+.hstat-n{font-size:1.9rem;font-weight:800;color:#fff;display:block;line-height:1}
+.hstat-l{font-size:.72rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px}
+.hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px;backdrop-filter:blur(10px)}
+.hc-label{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:#60a5fa;margin-bottom:16px;font-weight:600}
+.hc-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-bottom:7px;cursor:pointer;transition:.2s}
+.hc-row:hover{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.3)}
+.hc-num{width:28px;height:28px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0}
+.hc-text{font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500}
+
+/* FEATURES PAGE */
+#pg-features{background:#f0f4f8;min-height:100vh;padding-top:60px}
+.pg-header{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:60px 32px 40px;text-align:center}
+.pg-header h1{font-size:2rem;font-weight:800;color:#fff;margin-bottom:8px}
+.pg-header p{color:rgba(255,255,255,.6);font-size:.95rem}
+.features-wrap{max-width:1000px;margin:0 auto;padding:48px 32px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.feat-c{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:28px;transition:.25s}
+.feat-c:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.1);border-color:#3b82f6}
+.feat-icon{font-size:1.8rem;margin-bottom:12px}
+.feat-title{font-size:.95rem;font-weight:700;color:#0f172a;margin-bottom:8px}
+.feat-desc{font-size:.83rem;color:#64748b;line-height:1.6}
+.about-block{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;display:flex;align-items:center;gap:32px;margin-bottom:32px}
+.about-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+.about-name{font-size:1.1rem;font-weight:800;color:#0f172a;margin-bottom:4px}
+.about-info{font-size:.83rem;color:#64748b;line-height:1.8}
+.about-tag{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:6px;padding:2px 10px;font-size:.75rem;font-weight:600;margin:3px 3px 0 0}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:40px;width:420px;max-width:90vw;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-x{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#94a3b8}
+.modal-x:hover{background:#f1f5f9;color:#1e293b}
+.modal-title{font-size:1.4rem;font-weight:800;color:#0f172a;margin-bottom:4px}
+.modal-sub{font-size:.82rem;color:#64748b;margin-bottom:24px}
+.form-g{margin-bottom:16px}
+.form-label{display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:9px;font-family:'Inter',sans-serif;font-size:.9rem;color:#1e293b;background:#f8fafc;transition:.2s}
+.form-input:focus{outline:none;border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.btn-form{width:100%;padding:13px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;border-radius:9px;font-family:'Inter',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;margin-top:4px;transition:.2s}
+.btn-form:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,130,246,.35)}
+.modal-sw{text-align:center;margin-top:16px;font-size:.82rem;color:#64748b}
+.modal-sw a{color:#3b82f6;cursor:pointer;font-weight:600}
+
+/* DASHBOARD */
+#pg-dash{background:#f0f4f8;min-height:100vh}
+.dash-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;height:58px;display:flex;align-items:center;padding:0 28px;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.dash-brand{font-family:'Inter',sans-serif;font-size:1rem;font-weight:800;color:#0f172a;margin-right:auto;display:flex;align-items:center;gap:8px}
+.dash-brand-dot{width:30px;height:30px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff}
+.user-pill{display:flex;align-items:center;gap:8px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:20px;padding:5px 14px 5px 6px}
+.uav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#fff}
+.uname{font-size:.82rem;font-weight:600;color:#1e293b}
+.btn-lo{background:none;border:1px solid #e2e8f0;border-radius:7px;padding:6px 12px;font-family:'Inter',sans-serif;font-size:.78rem;color:#64748b;cursor:pointer}
+.btn-lo:hover{background:#f8fafc;color:#1e293b}
+.dash-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 58px)}
+
+/* SIDEBAR */
+.sidebar{background:#fff;border-right:1px solid #e2e8f0;overflow-y:auto;height:calc(100vh - 58px);position:sticky;top:58px;padding:16px 0}
+.sb-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#94a3b8;padding:0 20px 8px;margin-top:14px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;transition:.15s;border-left:3px solid transparent;text-decoration:none}
+.sb-item:hover{background:#f8fafc;border-left-color:#e2e8f0}
+.sb-item.active{background:#eff6ff;border-left-color:#3b82f6}
+.sb-num{width:24px;height:24px;border-radius:6px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#64748b;flex-shrink:0}
+.sb-item.active .sb-num{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff}
+.sb-text{font-size:.79rem;font-weight:500;color:#475569;line-height:1.3}
+.sb-item.active .sb-text{color:#1d4ed8;font-weight:600}
+.sb-done{margin-left:auto;font-size:.7rem;color:#16a34a;font-weight:700}
+
+/* CONTENT */
+.content{background:#f0f4f8;overflow-y:auto}
+.c-inner{padding:36px 44px 80px;max-width:860px}
+
+/* OVERVIEW */
+.welcome-card{background:linear-gradient(135deg,#0f172a,#1e3a5f);border-radius:16px;padding:32px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.wc-h2{font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:6px}
+.wc-p{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6;max-width:440px}
+.prog-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 24px;text-align:center;min-width:130px}
+.prog-n{font-size:2.2rem;font-weight:800;color:#60a5fa;display:block;line-height:1}
+.prog-l{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.stat-c{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;text-align:center}
+.stat-ic{font-size:1.6rem;margin-bottom:8px}
+.stat-n{font-size:1.5rem;font-weight:800;color:#0f172a;display:block}
+.stat-l{font-size:.75rem;color:#64748b}
+.section-title{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.module-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-bottom:10px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.2s}
+.module-card:hover{border-color:#3b82f6;box-shadow:0 4px 16px rgba(59,130,246,.12);transform:translateY(-1px)}
+.mc-num{font-size:1.2rem;font-weight:800;color:#3b82f6;width:32px;flex-shrink:0}
+.mc-info{flex:1}
+.mc-title{font-size:.9rem;font-weight:700;color:#0f172a;margin-bottom:3px}
+.mc-meta{font-size:.75rem;color:#94a3b8;display:flex;gap:12px}
+.mc-status{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:12px}
+.s-open{background:#eff6ff;color:#1d4ed8}
+.s-done{background:#dcfce7;color:#16a34a}
+.btn-open{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;padding:8px 18px;border-radius:7px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn-open:hover{transform:translateY(-1px)}
+
+/* LECTURE PAGE */
+.lec-header{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:40px 44px 32px}
+.lec-bc{font-size:.75rem;color:rgba(255,255,255,.4);margin-bottom:12px;cursor:pointer}
+.lec-bc:hover{color:rgba(255,255,255,.7)}
+.lec-num{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#60a5fa;margin-bottom:8px}
+.lec-title{font-size:1.9rem;font-weight:800;color:#fff;line-height:1.25;margin-bottom:14px}
+.lec-chips{display:flex;gap:12px;flex-wrap:wrap}
+.lec-chip{font-size:.75rem;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:4px}
+.tabs{background:#fff;border-bottom:1px solid #e2e8f0;padding:0 44px;display:flex;gap:4px}
+.tab{padding:14px 20px;font-family:'Inter',sans-serif;font-size:.83rem;font-weight:600;color:#64748b;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;transition:.15s;white-space:nowrap}
+.tab:hover{color:#3b82f6}
+.tab.active{color:#1d4ed8;border-bottom-color:#3b82f6}
+.tab-panel{display:none;padding:36px 44px 80px;max-width:860px}
+.tab-panel.active{display:block}
+
+/* LECTURE CONTENT */
+.lsec{margin-bottom:36px}
+.lsec-title{font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #f1f5f9;display:flex;align-items:center;gap:8px}
+.lsec-title::before{content:'';width:3px;height:18px;background:linear-gradient(180deg,#3b82f6,#1d4ed8);border-radius:2px;flex-shrink:0}
+.ltext{font-size:.9rem;color:#374151;line-height:1.85;margin-bottom:14px}
+.callout{border-radius:10px;padding:14px 18px;margin:14px 0}
+.callout.blue{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #3b82f6}
+.callout.green{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #22c55e}
+.callout.amber{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b}
+.c-title{font-size:.78rem;font-weight:700;color:#1e40af;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.callout.green .c-title{color:#15803d}
+.callout.amber .c-title{color:#92400e}
+.c-text{font-size:.86rem;color:#374151;line-height:1.65}
+.ltable{width:100%;border-collapse:collapse;margin:14px 0;border-radius:10px;overflow:hidden;border:1px solid #e2e8f0}
+.ltable th{background:#0f172a;color:#fff;padding:10px 16px;text-align:left;font-size:.77rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ltable td{padding:10px 16px;border-bottom:1px solid #e2e8f0;font-size:.85rem;color:#374151;background:#fff}
+.ltable tr:last-child td{border-bottom:none}
+.ltable tr:nth-child(even) td{background:#f8fafc}
+.llist{list-style:none;margin:10px 0 16px}
+.llist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:.87rem;color:#374151;line-height:1.6}
+.llist li::before{content:'▸';color:#3b82f6;font-size:.75rem;margin-top:2px;flex-shrink:0;font-weight:700}
+.kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.kcard{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px}
+.kt{font-size:.85rem;font-weight:700;color:#1e40af;margin-bottom:4px}
+.kd{font-size:.8rem;color:#64748b;line-height:1.5}
+
+/* SEMINAR */
+.sem-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;margin-bottom:24px}
+.sem-head{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:20px 24px;display:flex;align-items:flex-start;gap:14px}
+.sem-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:4px 10px;font-size:.68rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;flex-shrink:0}
+.sem-htitle{font-size:1rem;font-weight:700;color:#fff;line-height:1.3}
+.sem-body{padding:24px}
+.sem-goal{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;font-size:.83rem;color:#1e40af;margin-bottom:20px;display:flex;gap:8px}
+.task-hdr{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#94a3b8;margin-bottom:12px}
+.task{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:10px}
+.t-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.t-num{width:24px;height:24px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#fff;flex-shrink:0}
+.t-name{font-size:.87rem;font-weight:700;color:#0f172a}
+.t-desc{font-size:.83rem;color:#374151;line-height:1.6;margin-bottom:8px}
+.t-scenario{background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:10px 12px;font-size:.8rem;color:#374151;font-style:italic;line-height:1.55;margin-bottom:8px}
+.t-q{font-size:.85rem;font-weight:600;color:#1e40af;margin-top:8px}
+textarea.t-ans{width:100%;min-height:80px;margin-top:8px;padding:10px;border:1.5px solid #e2e8f0;border-radius:7px;font-family:'Inter',sans-serif;font-size:.83rem;color:#1e293b;background:#fff;resize:vertical}
+textarea.t-ans:focus{outline:none;border-color:#3b82f6}
+
+/* QUIZ */
+.quiz-wrap{margin-top:24px;padding-top:24px;border-top:1px solid #e2e8f0}
+.quiz-h{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:4px}
+.quiz-m{font-size:.78rem;color:#64748b;margin-bottom:18px}
+.qitem{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:12px;transition:.2s}
+.qitem.correct{border-color:#22c55e;background:#f0fdf4}
+.qitem.wrong{border-color:#ef4444;background:#fef2f2}
+.q-text{font-size:.87rem;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.5}
+.q-opts{list-style:none}
+.q-opt{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:7px;margin-bottom:5px;cursor:pointer;transition:.15s;border:1.5px solid #e2e8f0;background:#fff;font-size:.83rem;color:#374151}
+.q-opt:hover{background:#eff6ff;border-color:#93c5fd}
+.q-opt.sel{background:#eff6ff;border-color:#3b82f6;color:#1e40af;font-weight:600}
+.q-opt.ok{background:#f0fdf4;border-color:#22c55e;color:#15803d;font-weight:600}
+.q-opt.bad{background:#fef2f2;border-color:#ef4444;color:#b91c1c}
+.opt-l{width:22px;height:22px;border-radius:5px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#64748b;flex-shrink:0}
+.q-opt.sel .opt-l{background:#3b82f6;color:#fff}
+.q-opt.ok .opt-l{background:#22c55e;color:#fff}
+.q-opt.bad .opt-l{background:#ef4444;color:#fff}
+.quiz-actions{margin-top:18px;display:flex;gap:10px}
+.btn-check{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;padding:11px 28px;border-radius:8px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn-check:hover{transform:translateY(-1px)}
+.btn-retry{background:#fff;border:1px solid #e2e8f0;color:#64748b;padding:11px 20px;border-radius:8px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer}
+.quiz-result{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;text-align:center;margin-top:16px;display:none}
+.quiz-result.pass{border-color:#22c55e;background:#f0fdf4}
+.quiz-result.fail{border-color:#ef4444;background:#fef2f2}
+.r-pct{font-size:3rem;font-weight:800;display:block;margin-bottom:6px}
+.r-pct.pass{color:#16a34a}.r-pct.fail{color:#dc2626}
+.r-msg{font-size:.88rem;color:#374151;line-height:1.6}
+
+/* CONGRATS MODAL */
+.congrats-overlay{position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:3000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.congrats-overlay.show{display:flex}
+.congrats-card{background:#fff;border-radius:22px;padding:52px 44px;max-width:480px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.cg-icon{font-size:4rem;display:block;margin-bottom:16px;animation:bounce .6s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.cg-title{font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:10px}
+.cg-sub{font-size:.9rem;color:#64748b;line-height:1.7;margin-bottom:28px}
+.cg-btn{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;padding:14px 36px;border-radius:10px;font-family:'Inter',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;transition:.2s}
+.cg-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.4)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;font-size:.83rem;font-weight:600;z-index:4000;transform:translateY(20px);opacity:0;transition:.3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* AI WIDGET */
+.ai-fab{position:fixed;bottom:24px;right:24px;z-index:900;display:none}
+.ai-btn-main{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:none;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(59,130,246,.45);transition:.3s}
+.ai-btn-main:hover{transform:scale(1.08)}
+.ai-panel{position:absolute;bottom:62px;right:0;width:320px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.15);display:none;flex-direction:column;overflow:hidden}
+.ai-panel.open{display:flex}
+.ai-head{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.ai-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.ai-hn{font-weight:700;font-size:.85rem;color:#fff;display:block}
+.ai-hs{font-size:.68rem;color:rgba(255,255,255,.5)}
+.ai-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1rem}
+.ai-msgs{height:220px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ai-msg{max-width:88%;padding:8px 12px;border-radius:12px;font-size:.8rem;line-height:1.5}
+.ai-msg.bot{background:#f1f5f9;border:1px solid #e2e8f0;color:#1e293b;align-self:flex-start;border-radius:3px 12px 12px 12px}
+.ai-msg.user{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;align-self:flex-end;border-radius:12px 3px 12px 12px}
+.ai-inp-row{padding:10px;border-top:1px solid #e2e8f0;display:flex;gap:7px}
+.ai-inp{flex:1;padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:18px;font-family:'Inter',sans-serif;font-size:.8rem;background:#f8fafc}
+.ai-inp:focus{outline:none;border-color:#3b82f6}
+.ai-send{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:none;cursor:pointer;color:#fff;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+
+
+
+/* TIERED TASKS */
+.tier-wrap{margin-top:24px;padding-top:24px;border-top:1px solid #e2e8f0}
+.tier-h{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tier-sub{font-size:.78rem;color:#64748b;margin-bottom:16px}
+.tier-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tier-tab{padding:7px 16px;border-radius:20px;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;border:2px solid;transition:.2s}
+.tier-tab.t1{border-color:#22c55e;color:#15803d;background:#f0fdf4}
+.tier-tab.t1.active,.tier-tab.t1:hover{background:#22c55e;color:#fff}
+.tier-tab.t2{border-color:#3b82f6;color:#1d4ed8;background:#eff6ff}
+.tier-tab.t2.active,.tier-tab.t2:hover{background:#3b82f6;color:#fff}
+.tier-tab.t3{border-color:#f59e0b;color:#92400e;background:#fffbeb}
+.tier-tab.t3.active,.tier-tab.t3:hover{background:#f59e0b;color:#fff}
+.tier-panel{display:none}.tier-panel.active{display:block}
+.tier-card{border-radius:12px;padding:18px 20px;margin-bottom:10px}
+.tier-card.t1{background:#f0fdf4;border:1.5px solid #bbf7d0}
+.tier-card.t2{background:#eff6ff;border:1.5px solid #bfdbfe}
+.tier-card.t3{background:#fffbeb;border:1.5px solid #fde68a}
+.tier-label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.tier-card.t1 .tier-label{color:#15803d}
+.tier-card.t2 .tier-label{color:#1d4ed8}
+.tier-card.t3 .tier-label{color:#92400e}
+.tier-q{font-size:.88rem;font-weight:600;color:#0f172a;margin-bottom:6px;line-height:1.5}
+.tier-desc{font-size:.82rem;color:#374151;line-height:1.6}
+textarea.tier-ans{width:100%;min-height:70px;margin-top:8px;padding:10px;border:1.5px solid #e2e8f0;border-radius:7px;font-family:'Inter',sans-serif;font-size:.82rem;color:#1e293b;background:#fff;resize:vertical}
+textarea.tier-ans:focus{outline:none;border-color:#3b82f6}
+.btn-tier-done{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;padding:9px 22px;border-radius:7px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;margin-top:10px;transition:.2s}
+.btn-tier-done:hover{transform:translateY(-1px)}
+
+@keyframes float {
+  0%,100%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(59,130,246,.3)}
+  50%{transform:translateY(-8px) scale(1.03);box-shadow:0 16px 40px rgba(59,130,246,.45)}
+}
+.about-avatar img { animation: none !important; }
+
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-card{display:none}.dash-layout{grid-template-columns:1fr}.sidebar{display:none}.c-inner,.tab-panel,.lec-header,.tabs{padding-left:16px;padding-right:16px}.feat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING ===== -->
+<div id="pg-landing" class="page active">
+  <div class="land-grid"></div>
+  <nav class="navbar">
+    <div class="nav-brand"><div class="brand-dot">RE</div>RoboEdu</div>
+    <button class="btn btn-ghost" onclick="openModal('login')">Кіру</button>
+    <button class="btn btn-primary" onclick="openModal('reg')">Тіркелу</button>
+  </nav>
+  <div class="hero">
+    <div>
+      <div class="hero-tag">🎓 Информатика · STEM</div>
+      <h1 class="hero-title">Білім беру<br><span>Робототехникасы</span><br>және Мехатроника</h1>
+      <p class="hero-sub">15 толық дәріс, 30 семинар, интерактивті тесттер. Arduino, AI, сенсорлар — болашақтың технологиясын бүгіннен игер.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="openModal('reg')">Тегін бастау →</button>
+        <button class="btn btn-ghost" onclick="openModal('login')">Кіру</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-n">15</span><span class="hstat-l">Дәріс</span></div>
+        <div class="hstat"><span class="hstat-n">30</span><span class="hstat-l">Семинар</span></div>
+        <div class="hstat"><span class="hstat-n">150+</span><span class="hstat-l">Тест сұрақ</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-label">📚 Курс мазмұны</div>
+      <div class="hc-row"><div class="hc-num">01</div><div class="hc-text">Робототехника және мехатроникаға кіріспе</div></div>
+      <div class="hc-row"><div class="hc-num">02</div><div class="hc-text">Робототехниканың даму тарихы</div></div>
+      <div class="hc-row"><div class="hc-num">03</div><div class="hc-text">Мехатроника ғылымының негіздері</div></div>
+      <div class="hc-row"><div class="hc-num">04</div><div class="hc-text">Робот құрылымының компоненттері</div></div>
+      <div class="hc-row"><div class="hc-num">05</div><div class="hc-text">Arduino және микроконтроллерлер</div></div>
+      <div style="padding:12px;text-align:center;font-size:.75rem;color:rgba(255,255,255,.35)">...және тағы 10 дәріс</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES PAGE ===== -->
+<div id="pg-features" class="page">
+  <nav class="navbar">
+    <div class="nav-brand"><div class="brand-dot">RE</div>RoboEdu</div>
+    <button class="btn btn-ghost" onclick="showPage('pg-dash')">← Артқа</button>
+  </nav>
+  <div class="pg-header">
+    <h1>Мүмкіндіктер</h1>
+    <p>RoboEdu платформасы туралы толық ақпарат</p>
+  </div>
+  <div class="features-wrap">
+    <div class="about-block">
+      <div class="about-avatar" style="overflow:hidden;padding:0;animation:float 3s ease-in-out infinite"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+      <div>
+        <div class="about-name">Муханбетжанова Әйгерім Амантайқызы</div>
+        <div class="about-info">
+          🏛️ Абай атындағы ҚазҰПУ, Информатика, 3-курс<br>
+          📧 muhanbetzanovaajgerim@gmail.com<br>
+          📱 +7 708 537 5672
+        </div>
+        <div style="margin-top:8px">
+          <span class="about-tag">Информатика</span>
+          <span class="about-tag">Робототехника</span>
+          <span class="about-tag">Arduino</span>
+          <span class="about-tag">STEM</span>
+          <span class="about-tag">Педагогика</span>
+        </div>
+      </div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-c"><div class="feat-icon">📖</div><div class="feat-title">15 Толық дәріс</div><div class="feat-desc">Әр дәрісте 1000+ сөзден тұратын кешенді материал, кестелер, диаграммалар және негізгі ұғымдар.</div></div>
+      <div class="feat-c"><div class="feat-icon">🧪</div><div class="feat-title">30 Семинар</div><div class="feat-desc">Әр дәрісте 2 семинар: нақты жағдаяттарға негізделген тапсырмалар мен жобалық жұмыстар.</div></div>
+      <div class="feat-c"><div class="feat-icon">✅</div><div class="feat-title">Тесттер</div><div class="feat-desc">Әр семинарда 7 сұрақтан тест бар. 75%-дан жоғары болса өту, болмаса retry мүмкіндігі.</div></div>
+      <div class="feat-c"><div class="feat-icon">🎓</div><div class="feat-title">Тіркелу жүйесі</div><div class="feat-desc">Аккаунт жасап, прогресіңізді бақылаңыз. Студент немесе мұғалім рөлімен кіруге болады.</div></div>
+      <div class="feat-c"><div class="feat-icon">🤖</div><div class="feat-title">NOVA AI</div><div class="feat-desc">Кез келген сұраққа AI көмекші жауап береді — курс мазмұны, техника, Arduino туралы.</div></div>
+      <div class="feat-c"><div class="feat-icon">📊</div><div class="feat-title">Прогресс</div><div class="feat-desc">Аяқталған дәрістер мен тест нәтижелері бақыланады. Жалпы прогрес пайызда көрсетіледі.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="btn btn-primary" onclick="showPage('pg-dash')" style="padding:13px 32px">Курсқа оралу →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER MODAL ===== -->
+<div class="overlay" id="ov-reg">
+  <div class="modal">
+    <div class="modal-x" onclick="closeModal('reg')">✕</div>
+    <div class="modal-title">Тіркелу</div>
+    <div class="modal-sub">Курсқа қосылып, оқуды бастаңыз</div>
+    <div class="form-g"><label class="form-label">Аты-жөні</label><input class="form-input" id="r-name" placeholder="Толық атыңыз"></div>
+    <div class="form-g"><label class="form-label">Email</label><input type="email" class="form-input" id="r-email" placeholder="email@example.com"></div>
+    <div class="form-g"><label class="form-label">Құпия сөз</label><input type="password" class="form-input" id="r-pass" placeholder="Кемінде 6 таңба"></div>
+    <button class="btn-form" onclick="doReg()">Тіркелу →</button>
+    <div class="modal-sw">Аккаунт бар ма? <a onclick="switchModal('reg','login')">Кіру</a></div>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="overlay" id="ov-login">
+  <div class="modal">
+    <div class="modal-x" onclick="closeModal('login')">✕</div>
+    <div class="modal-title">Кіру</div>
+    <div class="modal-sub">Есептік жазбаңызбен кіріңіз</div>
+    <div class="form-g"><label class="form-label">Email</label><input type="email" class="form-input" id="l-email" placeholder="email@example.com"></div>
+    <div class="form-g"><label class="form-label">Құпия сөз</label><input type="password" class="form-input" id="l-pass" placeholder="Құпия сөзіңіз"></div>
+    <button class="btn-form" onclick="doLogin()">Кіру →</button>
+    <div class="modal-sw">Аккаунт жоқ па? <a onclick="switchModal('login','reg')">Тіркелу</a></div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="pg-dash" class="page">
+  <nav class="dash-nav">
+    <div class="dash-brand"><div class="dash-brand-dot">RE</div>RoboEdu</div>
+    <button class="btn btn-outline" onclick="showPage('pg-features')" style="font-size:.78rem;padding:7px 14px">🌟 Мүмкіндіктер</button>
+    <div class="user-pill"><div class="uav" id="d-av">А</div><span class="uname" id="d-name">Пайдаланушы</span></div>
+    <button class="btn-lo" onclick="doLogout()">Шығу</button>
+  </nav>
+  <div class="dash-layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- ===== CONGRATS MODAL ===== -->
+<div class="congrats-overlay" id="cg-overlay">
+  <div class="congrats-card">
+    <span class="cg-icon" id="cg-icon">🎉</span>
+    <div class="cg-title" id="cg-title">Керемет!</div>
+    <div class="cg-sub" id="cg-sub">Жарайсыз! Тапсырманы сәтті аяқтадыңыз.</div>
+    <button class="cg-btn" onclick="closeCongrats()">Жалғастыру →</button>
+  </div>
+</div>
+
+<!-- ===== AI WIDGET ===== -->
+<div class="ai-fab" id="ai-fab">
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-head">
+      <div class="ai-av">🤖</div>
+      <div><span class="ai-hn">NOVA AI</span><span class="ai-hs">Белсенді</span></div>
+      <button class="ai-close" onclick="toggleAI()">✕</button>
+    </div>
+    <div class="ai-msgs" id="ai-msgs"><div class="ai-msg bot">Сәлем! Мен NOVA. Дәріс немесе тапсырма туралы сұрақ қой! 🤖</div></div>
+    <div class="ai-inp-row">
+      <input class="ai-inp" id="ai-inp" placeholder="Сұрағыңды жаз..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="ai-send" onclick="sendAI()">➤</button>
+    </div>
+  </div>
+  <button class="ai-btn-main" onclick="toggleAI()">🤖</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const LECTURES = [
+  {id:1, title:"Робототехника және мехатроникаға кіріспе", topics:["Робот түсінігі","Робототехниканың білім берудегі орны"],
+   content:`<div class="lsec"><h2 class="lsec-title">Робот дегеніміз не?</h2>
+<p class="ltext">Робот — бұл адамның немесе тіршілік иесінің белгілі бір функцияларын орындай алатын, программа арқылы басқарылатын механикалық-электрондық жүйе. «Robot» термині чех тілінде «мәжбүрлі еңбек» дегенді білдіреді және оны алғаш рет 1920 жылы чех драматургі Карел Чапек өзінің «R.U.R.» пьесасында қолданды. Бүгінгі таңда роботтар өнеркәсіпте, медицинада, ауыл шаруашылығында және білім беруде кеңінен пайдаланылады.</p>
+<div class="callout blue"><div class="c-title">📌 Анықтама</div><div class="c-text">Робот — сыртқы ортаны датчиктер арқылы қабылдайтын, контроллер арқылы шешім қабылдайтын және актуаторлар арқылы іс-әрекет жасайтын автономды жүйе.</div></div>
+<p class="ltext">Роботтардың ерте кезден бастап адамзат қиялын тербегені тарихтан белгілі. Ежелгі Грецияда Гефест алтыннан «механикалық» қызметшілер жасаған деген аңыздар бар. Леонардо да Винчи 15 ғасырдағы суреттерінде механикалық рыцарь жобасын жасаған. 1954 жылы Джордж Девол алғашқы өнеркәсіптік роботты жасады — Unimate.</p></div>
+<div class="lsec"><h2 class="lsec-title">Роботтардың негізгі түрлері</h2>
+<table class="ltable"><tr><th>Түрі</th><th>Сипаттама</th><th>Мысалдар</th></tr>
+<tr><td>🏭 Өнеркәсіптік</td><td>Зауытта жинау, дәнекерлеу</td><td>KUKA, ABB, Fanuc</td></tr>
+<tr><td>🏥 Медициналық</td><td>Операция, диагностика</td><td>Da Vinci, ROBODOC</td></tr>
+<tr><td>🎓 Білім беру</td><td>Оқыту мен зерттеу</td><td>Lego Mindstorms, NAO</td></tr>
+<tr><td>🚀 Ғарыш</td><td>Ғылыми зерттеулер</td><td>Curiosity, Perseverance</td></tr>
+<tr><td>🏠 Тұрмыстық</td><td>Үй жұмыстары</td><td>Roomba, Pepper</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Робототехниканың білім берудегі орны</h2>
+<p class="ltext">Білім беру робototехникасы — STEM (Ғылым, Технология, Инженерия, Математика) білімінің ажырамас бөлігі. Ол оқушылардың сыни ойлауын, командалық жұмысын, шығармашылығы мен мәселе шешу қабілетін дамытады.</p>
+<div class="callout green"><div class="c-title">✅ Пайдасы</div><div class="c-text">ЮНЕСКО деректері бойынша, робototехника элементтері кіргізілген сыныптарда оқушылардың математика мен физикаға қызығушылығы 40%-ға артады.</div></div>
+<div class="kgrid">
+<div class="kcard"><div class="kt">🤖 Робототехника</div><div class="kd">Роботтарды жасау, программалау туралы ғылым</div></div>
+<div class="kcard"><div class="kt">⚙️ Мехатроника</div><div class="kd">Механика, электроника, информатиканың синтезі</div></div>
+<div class="kcard"><div class="kt">💻 Arduino</div><div class="kd">Ашық бастапқы кодты микроконтроллер</div></div>
+<div class="kcard"><div class="kt">🧠 AI</div><div class="kd">Машиналардың адамдық интеллектті имитациялауы</div></div></div>
+<ul class="llist"><li>Алгоритмдік және computational thinking дамыту</li><li>Математика, физика, информатика пәндерін байланыстыру</li><li>Командалық жұмыс дағдыларын қалыптастыру</li><li>WRO, FLL — халықаралық жарыстарға дайындық</li></ul></div>`,
+   seminars:[
+    {id:"1a",title:"Робот түрлерін талдау",goal:"Роботтардың әртүрлі салалардағы қолданысын зерттеп, салыстырмалы талдау жүргізу",
+     tasks:[
+      {name:"Робот картасы",desc:"5 сала бойынша роботтарды зерттеп, кесте толтырыңыз.",scenario:"Сіздер «Болашақ технологиялары» атты мектеп жобасына дайындалып жатырсыздар. Ғылыми жетекші 5 салада (өнеркәсіп, медицина, ауыл шаруашылығы, ғарыш, тұрмыс) роботтарды зерттеуді тапсырды.",q:"Әр сала үшін нақты робот атын, оның функциясын және артықшылығын жазыңыз."},
+      {name:"Болашақ роботы",desc:"Өзіңіздің болашақ роботыңызды жобалаңыз.",scenario:"2050 жылы мектеп кітапханасы үшін робот жасагыңыз келеді. Бюджет: $500. Мақсат: кітап іздеу, тәртіп, сұрақтарға жауап беру.",q:"Роботтың функцияларын (3+), компоненттерін және дизайнын сипаттаңыз."}
+     ],
+     quiz:[
+      {q:"«Robot» термині қай тілден шыққан?",opts:["Орыс","Чех","Неміс","Жапон"],a:1},
+      {q:"Алғашқы өнеркәсіптік робот Unimate-ті кім жасады?",opts:["Никола Тесла","Джордж Девол","Карел Чапек","Айзек Азимов"],a:1},
+      {q:"Da Vinci роботы қай салада қолданылады?",opts:["Өнеркәсіп","Ауыл шаруашылығы","Медицина","Ғарыш"],a:2},
+      {q:"WRO аббревиатурасы нені білдіреді?",opts:["World Robot Organization","World Robot Olympiad","Wide Robotics Operation","World Research Olympiad"],a:1},
+      {q:"STEM-де S нені білдіреді?",opts:["Spanish","Software","Science","Social"],a:2},
+      {q:"Роботтың жұмысында датчиктер нені орындайды?",opts:["Шешім қабылдайды","Сыртқы ортаны қабылдайды","Қозғалыс жасайды","Қуат береді"],a:1},
+      {q:"Roomba тұрмыстық роботы нені орындайды?",opts:["Ас пісіреді","Еден тазалайды","Кітап оқиды","Музыка ойнайды"],a:1}
+     ]},
+    {id:"1b",title:"Робототехника ресурстарымен танысу",goal:"Білім беру робототехникасының платформаларын зерттеу",
+     tasks:[
+      {name:"Платформа салыстыру",desc:"5 оқыту платформасын зерттеңіз.",scenario:"Мектепке робот клубы ашылмақ. Бюджет жылына 200,000 теңге. Директор сізден 5 платформаны салыстырып, ұсыныс жасауды сұрады.",q:"Lego Mindstorms, Arduino, Scratch, VEX, Raspberry Pi: бағасы, жас шамасы, артықшылықтары, кемшіліктерін жазыңыз. Қайсысын таңдайсыз?"},
+      {name:"Онлайн ресурстар",desc:"Өз бетімен үйренуге арналған тегін ресурстарды табыңыз.",scenario:"Жазғы демалыста Arduino-ны өз бетімен үйренгіңіз келеді. Ақылы курс сатып алу мүмкіндігі жоқ.",q:"Кемінде 5 тегін ресурс (сайт, YouTube, kitap) атап, олардың артықшылықтары мен кемшіліктерін жазыңыз."}
+     ],
+     quiz:[
+      {q:"Lego Mindstorms негізінен қай жасқа арналған?",opts:["5-7 жас","8-16 жас","17-25 жас","25+ жас"],a:1},
+      {q:"Scratch программалау тілін қай университет жасады?",opts:["Harvard","Stanford","MIT","Cambridge"],a:2},
+      {q:"Arduino қандай тілде программаланады?",opts:["Python","Java","C/C++","Scratch"],a:2},
+      {q:"Raspberry Pi не болып табылады?",opts:["Микроконтроллер","Кішкентай компьютер","Датчик","Мотор"],a:1},
+      {q:"WRO жарысына қанша ел қатысады?",opts:["10+","35+","75+","150+"],a:2},
+      {q:"STEM білімінде T нені білдіреді?",opts:["Teacher","Technology","Theory","Training"],a:1},
+      {q:"Code.org не болып табылады?",opts:["Ойын","Мектепке программалау платформасы","Ақылды үй","Social media"],a:1}
+     ]}
+  ]},
+
+  {id:2, title:"Робототехниканың даму тарихы және бағыттары", topics:["Өнеркәсіптік роботтар","Қазіргі трендтер"],
+   content:`<div class="lsec"><h2 class="lsec-title">Тарихи кезеңдер</h2>
+<table class="ltable"><tr><th>Жыл</th><th>Оқиға</th></tr>
+<tr><td>1495</td><td>Леонардо да Винчи механикалық рыцарь жобасы</td></tr>
+<tr><td>1920</td><td>Карел Чапек «Robot» терминін ендірді</td></tr>
+<tr><td>1954</td><td>Unimate — алғашқы өнеркәсіптік робот</td></tr>
+<tr><td>1969</td><td>Stanford Arm — алғашқы электрлік манипулятор</td></tr>
+<tr><td>2000</td><td>Honda ASIMO — адамтектес робот</td></tr>
+<tr><td>2015</td><td>Boston Dynamics Spot — аяқты робот</td></tr>
+<tr><td>2023</td><td>Tesla Optimus — зауыттық гуманоид</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Өнеркәсіптік роботтар</h2>
+<p class="ltext">Өнеркәсіптік роботтар зауыттарда адам орнына немесе адаммен бірге жұмыс жасайды. IFR деректері бойынша 2022 жылы дүниежүзінде 3,5 миллионнан астам өнеркәсіптік робот жұмыс жасаған.</p>
+<ul class="llist"><li><strong>Манипуляторлар (6-DOF)</strong> — дәнекерлеу, бояу, жинақтауда</li><li><strong>SCARA роботтары</strong> — электроника монтажында</li><li><strong>Delta роботтары</strong> — өте жылдам пик-плейс операциялары</li><li><strong>Cobots</strong> — адаммен бірге қауіпсіз жұмыс жасайды</li></ul></div>
+<div class="lsec"><h2 class="lsec-title">Қазіргі трендтер</h2>
+<div class="kgrid">
+<div class="kcard"><div class="kt">🧠 AI + Роботтар</div><div class="kd">Жасанды интеллект алгоритмдері роботтарды автономды шешімдер қабылдауға үйретеді</div></div>
+<div class="kcard"><div class="kt">👁️ Computer Vision</div><div class="kd">Камера арқылы нысандарды анықтау мен тану</div></div>
+<div class="kcard"><div class="kt">☁️ Cloud Robotics</div><div class="kd">Роботтардың бұлт арқылы мәліметтер алмасуы</div></div>
+<div class="kcard"><div class="kt">🚗 Autonomous Vehicles</div><div class="kd">Өздігінен жүретін автомобиль мен дрондар</div></div></div>
+<div class="callout amber"><div class="c-title">🔮 Болашақ</div><div class="c-text">McKinsey зерттеуі бойынша 2030 жылға дейін 375 миллион жұмысшы автоматтандыру салдарынан жаңа мамандықтарды игеруге мәжбүр болады.</div></div></div>`,
+   seminars:[
+    {id:"2a",title:"Робототехника салаларына карта құрастыру",goal:"Роботтехниканың даму хронологиясын картаға түсіру",
+     tasks:[
+      {name:"Хронология",desc:"Роботтехника тарихының 10 маңызды оқиғасын жасаңыз.",scenario:"Мектепте «Технология тарихы» стенді безендіргіңіз келеді. 1920-2024 жылдары аралығындағы ең маңызды 10 оқиғаны хронологиялық тәртіппен суреттеу керек.",q:"10 оқиғаны жылымен, атауымен, қысқаша сипаттамасымен жазыңыз. Қайсысы ең маңызды?"},
+      {name:"Инвестиция талдауы",desc:"Робот нарығының болашағын бағалаңыз.",scenario:"Жас инвестор ретінде 5 салада роботтехниканың перспективасын анықтауыңыз керек: медицина, өнеркәсіп, ауыл шаруашылығы, білім беру, қызмет секторы.",q:"5 сала үшін перспективаны 1-10 баллмен бағалаңыз. Таңдауыңызды дәлелдеңіз."}
+     ],
+     quiz:[
+      {q:"Unimate қай жылы жасалды?",opts:["1944","1954","1964","1974"],a:1},
+      {q:"Honda жасаған адамтектес роботтың аты?",opts:["Atlas","ASIMO","Sophia","Pepper"],a:1},
+      {q:"Cobots дегеніміз не?",opts:["Жойқын роботтар","Адаммен бірге жұмыс жасайтын роботтар","Ғарыш роботтары","Медициналық роботтар"],a:1},
+      {q:"IFR нені білдіреді?",opts:["International Federation of Robotics","International Factory Robots","Intelligent Flexible Robotics","Industrial Force Robots"],a:0},
+      {q:"Tesla гуманоид роботының аты?",opts:["Atlas","Spot","Optimus","Pepper"],a:2},
+      {q:"6-DOF манипулятор нені білдіреді?",opts:["6 датчик","6 бостандық дәрежесі","6 вольт","6 мотор"],a:1},
+      {q:"McKinsey болжауы бойынша 2030-ға дейін қанша жұмысшы жаңа мамандықты игеруі керек?",opts:["75 млн","175 млн","375 млн","575 млн"],a:2}
+     ]},
+    {id:"2b",title:"Білім беру роботтарына мысалдар жинау",goal:"Білім беруге арналған заманауи роботтарды зерттеу",
+     tasks:[
+      {name:"Робот каталогы",desc:"5 білім беру роботын зерттеп, каталог жасаңыз.",scenario:"«Smart School» жобасы бойынша мектепке тиімді оқыту роботын таңдауды тапсырды. Бюджет: 500,000 теңге. Мақсат: 7-9 сынып оқушыларына программалауды үйрету.",q:"Lego EV3, NAO, Bee-Bot, Ozobot, Dash: бағасы, жасы, тілі, мүмкіндіктерін салыстырыңыз. Ең тиімдісін таңдаңыз."},
+      {name:"Сабақ жоспары",desc:"Таңдаған роботпен 45 минуттық сабақ жоспарын жасаңыз.",scenario:"8-сынып оқушыларына алгоритмдер туралы Lego EV3 арқылы үйретесіз. Оқушылар программалауды бұрын көрмеген.",q:"Сабақ жоспары: а) SMART мақсат; б) Кіріспе (5 мин); в) Негізгі бөлім (30 мин); г) Практика (8 мин); д) Қорытынды (2 мин)."}
+     ],
+     quiz:[
+      {q:"NAO роботын кім жасады?",opts:["Boston Dynamics","Softbank Robotics","iRobot","Hanson Robotics"],a:1},
+      {q:"Bee-Bot қай жасқа арналған?",opts:["3-6 жас","5-8 жас","10-14 жас","15+ жас"],a:1},
+      {q:"Lego Mindstorms қандай тілде программаланады?",opts:["Тек Python","Тек Java","Scratch және Python","Тек C++"],a:2},
+      {q:"Ozobot ерекшелігі?",opts:["Сызыққа жүреді","Дауыс командасы","Тек WiFi","Тек Bluetooth"],a:0},
+      {q:"SMART мақсатта A нені білдіреді?",opts:["Artistic","Achievable","Active","Automated"],a:1},
+      {q:"7-9 сынып үшін ең қолайлы платформа?",opts:["Bee-Bot","Lego Mindstorms EV3","NAO","Spot"],a:1},
+      {q:"Педагогикада «facilitator» кімді білдіреді?",opts:["Бақылаушы","Оқытуды жетекшілейтін мұғалім","Бағалаушы","Студент"],a:1}
+     ]}
+  ]},
+
+  {id:3, title:"Мехатроника ғылымының негіздері", topics:["Механика + электроника + бағдарламалау","Ақылды жүйелер"],
+   content:`<div class="lsec"><h2 class="lsec-title">Мехатроника дегеніміз не?</h2>
+<p class="ltext">Мехатроника — механика, электроника, компьютерлік ғылым және басқару теориясының синтезі болып табылатын пәнаралық ғылым. «Мехатроника» термині 1969 жылы Yaskawa Electric компаниясының инженері Тецуро Мори ұсынды.</p>
+<div class="callout blue"><div class="c-title">📌 Формула</div><div class="c-text">Механика + Электроника + Информатика + Басқару теориясы = МЕХАТРОНИКА</div></div>
+<p class="ltext">Кір жуғыш машина, автомобильдің ABS жүйесі, смартфон — бұлардың бәрі мехатроникалық жүйелер. Мехатроника тек теория емес — ол бізді қоршаған барлық заманауи техниканың негізі.</p></div>
+<div class="lsec"><h2 class="lsec-title">Механика бөлімі</h2>
+<ul class="llist"><li><strong>Кинематика</strong> — байланыстар мен қозғалыс геометриясы</li><li><strong>Динамика</strong> — күш пен жылдамдықтың байланысы</li><li><strong>Материалтану</strong> — металл, пластик, композиттер</li><li><strong>3D жобалау</strong> — SolidWorks, AutoCAD, Fusion 360</li></ul></div>
+<div class="lsec"><h2 class="lsec-title">Электроника бөлімі</h2>
+<table class="ltable"><tr><th>Компонент</th><th>Функциясы</th><th>Мысал</th></tr>
+<tr><td>Резистор</td><td>Ток шектеу</td><td>LED қорғауы</td></tr>
+<tr><td>Конденсатор</td><td>Заряд жинақтау</td><td>Тербелісті тегістеу</td></tr>
+<tr><td>Транзистор</td><td>Күшейту, коммутация</td><td>Мотор драйвері</td></tr>
+<tr><td>Микроконтроллер</td><td>Жүйені басқару</td><td>Arduino, STM32</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Ақылды жүйелер</h2>
+<p class="ltext">Ақылды жүйе — сыртқы ортаны қабылдайтын, талдайтын, шешім қабылдайтын және мінез-құлқын бейімдей алатын жүйе. Мысалдар: Tesla автокөлігі, Amazon Scout, Boston Dynamics Spot.</p>
+<div class="callout green"><div class="c-title">✅ Ақылды жүйе сипаттары</div><div class="c-text">1) Сезімталдық; 2) Есептеу; 3) Іс-әрекет; 4) Байланыс; 5) Бейімделу.</div></div></div>`,
+   seminars:[
+    {id:"3a",title:"Мехатроника жүйелерін анықтау",goal:"Күнделікті өмірдегі мехатроникалық жүйелерді анықтап, талдау",
+     tasks:[
+      {name:"Күнделікті мехатроника",desc:"Тұрмыстағы мехатроникалық жүйелерді анықтаңыз.",scenario:"Таңертең оянып, мектепке дайындалған 2 сағат ішінде сіз мехатрониакамен кезіктіңіз: будильник, кір жуатын машина, лифт.",q:"Осы 3 мысал үшін механика, электроника, басқару компоненттерін жазыңыз. Тағы 3 мысал ойлап табыңыз."},
+      {name:"Жүйе блок-схемасы",desc:"Кір жуатын машинаның мехатроникалық жүйесін сипаттаңыз.",scenario:"Инженерлік компанияның стажері ретінде кір жуатын машинаның жаңа нұсқасын жобалауыңыз керек. Алдымен қолданыстағы жүйені талдаңыз.",q:"а) Кіріс параметрлері; б) Өңдеу блогы; в) Шығыс элементтері; г) Кері байланыс жүйесі сипаттаңыз."}
+     ],
+     quiz:[
+      {q:"«Мехатроника» терминін кім ұсынды?",opts:["Карел Чапек","Джордж Девол","Тецуро Мори","Никола Тесла"],a:2},
+      {q:"Мехатроника термині қай жылы пайда болды?",opts:["1959","1969","1979","1989"],a:1},
+      {q:"ABS тежеу жүйесі қандай жүйеге жатады?",opts:["Таза механикалық","Таза электрондық","Мехатроникалық","Химиялық"],a:2},
+      {q:"Резистор нені орындайды?",opts:["Заряд жинайды","Ток шектейді","Сигнал күшейтеді","Ток бағытын шектейді"],a:1},
+      {q:"Ақылды жүйенің неше негізгі сипаты бар?",opts:["3","4","5","6"],a:2},
+      {q:"Spot роботын кім жасады?",opts:["Tesla","Boston Dynamics","iRobot","Hanson Robotics"],a:1},
+      {q:"Транзистор нені орындайды?",opts:["Заряд жинайды","Ток шектейді","Күшейту және коммутация","Бағыт шектейді"],a:2}
+     ]},
+    {id:"3b",title:"Ақылды құрылғыларды талдау",goal:"IoT және ақылды жүйелердің жұмыс принциптерін зерттеу",
+     tasks:[
+      {name:"Smart Home жобасы",desc:"Ақылды үй жүйесін жобалаңыз.",scenario:"Алматыдағы пәтер иесі үйін «ақылды» жасағысы келеді. Бюджет: $1,000. Приоритеттер: энергия үнемдеу, қауіпсіздік, ыңғайлылық.",q:"3 приоритет бойынша қандай жүйелер орнатасыз? Бағасы, жұмыс принципі, мехатроника компоненттерін жазыңыз."},
+      {name:"IoT тізбегі",desc:"IoT жүйесінің деректер тізбегін сипаттаңыз.",scenario:"Алматы қаласы ауа сапасын бақылайтын жүйе орнатмақшы. 100 нүктеде датчиктер орнатылады, деректер серверге жіберіледі.",q:"а) Деректер жинау; б) Деректер беру; в) Деректер өңдеу; г) Пайдаланушыға ұсыну кезеңдерін жазыңыз."}
+     ],
+     quiz:[
+      {q:"IoT нені білдіреді?",opts:["Internet of Technology","Internet of Things","Integration of Technology","Interconnected Objects"],a:1},
+      {q:"Smart Home хаб нені орындайды?",opts:["Датчик","Орталық басқару блогы","Актуатор","Қуат көзі"],a:1},
+      {q:"Термостат мехатроникада қандай функция?",opts:["Тек өлшеу","Тек басқару","Өлшеу + кері байланыс + басқару","Тек орындау"],a:2},
+      {q:"MQTT не үшін?",opts:["Интернет шолу","IoT деректер алмасуы","Видео стриминг","Ойын"],a:1},
+      {q:"Industrial IoT (IIoT) кеңінен қолданылатын сала?",opts:["Тамақтану","Өндіріс пен өнеркәсіп","Білім","Туризм"],a:1},
+      {q:"Ақылды сағат қандай жүйеге жатады?",opts:["Таза механикалық","Таза электрондық","Мехатроникалық","Таза программалық"],a:2},
+      {q:"5G желісі IoT үшін не береді?",opts:["Арзандатады","Жылдам деректер беру","Пластик жасайды","Батарея берейді"],a:1}
+     ]}
+  ]},
+
+  {id:4, title:"Робот құрылымының негізгі компоненттері", topics:["Контроллер","Қозғалтқыш","Сенсорлар"],
+   content:`<div class="lsec"><h2 class="lsec-title">Роботтың архитектурасы</h2>
+<p class="ltext">Кез-келген робот үш функционалдық блоктан тұрады: қабылдау (датчиктер), өңдеу (контроллер) және орындау (актуаторлар). Осы блоктар роботтың «ойлауын», «сезуін» және «қимылын» қамтамасыз етеді.</p></div>
+<div class="lsec"><h2 class="lsec-title">Контроллер</h2>
+<table class="ltable"><tr><th>Контроллер</th><th>Процессор</th><th>Бағасы</th><th>Қолданыс</th></tr>
+<tr><td>Arduino Uno</td><td>16 MHz</td><td>~$10</td><td>Оқыту, прототиптеу</td></tr>
+<tr><td>Arduino Mega</td><td>16 MHz</td><td>~$20</td><td>Күрделі жобалар</td></tr>
+<tr><td>Raspberry Pi 4</td><td>1.8 GHz</td><td>~$75</td><td>AI, камера, Linux</td></tr>
+<tr><td>ESP32</td><td>240 MHz</td><td>~$5</td><td>IoT, WiFi/BT</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Актуаторлар</h2>
+<div class="kgrid">
+<div class="kcard"><div class="kt">⚙️ DC Мотор</div><div class="kd">Үздіксіз айналыс. Дөңгелек басқару үшін</div></div>
+<div class="kcard"><div class="kt">🎯 Серво мотор</div><div class="kd">0-180° нақты бұрышта. Роботтың «қолы»</div></div>
+<div class="kcard"><div class="kt">🔩 Шаговый</div><div class="kd">Нақты қадаммен. 3D принтер, CNC</div></div>
+<div class="kcard"><div class="kt">🌊 Соленоид</div><div class="kd">Электромагниттік тарту. Клапан</div></div></div></div>
+<div class="lsec"><h2 class="lsec-title">Сенсорлар</h2>
+<table class="ltable"><tr><th>Датчик</th><th>Не өлшейді?</th><th>Баға</th></tr>
+<tr><td>HC-SR04</td><td>Қашықтық (2-400 см)</td><td>~$2</td></tr>
+<tr><td>DHT11/22</td><td>Температура + ылғалдық</td><td>~$3</td></tr>
+<tr><td>LDR</td><td>Жарық деңгейі</td><td>~$1</td></tr>
+<tr><td>PIR</td><td>Инфрақызыл қозғалыс</td><td>~$3</td></tr>
+<tr><td>MPU-6050</td><td>Бұрыш + үдеу</td><td>~$3</td></tr></table>
+<div class="callout blue"><div class="c-title">🔑 Есте сақтаңыз</div><div class="c-text">Аналогтық датчиктер 0-1023 мән береді (analogRead). Цифрлық датчиктер 0 немесе 1 мән береді (digitalRead).</div></div></div>`,
+   seminars:[
+    {id:"4a",title:"Робот бөлшектерін жинақтау",goal:"Роботтың компоненттерін таңдау және байланыстыруды үйрену",
+     tasks:[
+      {name:"Компонент таңдау",desc:"50 доллар бюджетпен лабиринт роботы үшін компоненттерді таңдаңыз.",scenario:"WRO жарысына лабиринт өтетін робот жасайсыз. $50 бюджет. Кедергіден аулақ, сызықты ізде, жылдамдықты реттеу мүмкіндіктері болу керек.",q:"Схема: а) Контроллер + баға; б) 3 датчик + бағасы; в) 2 мотор + бағасы; г) Батарея + бағасы; д) Жалпы бюджет."},
+      {name:"Резистор есебі",desc:"Arduino + LED + резистор тізбегін есептеңіз.",scenario:"Arduino-ға 3 LED (қызыл, жасыл, сары) қосу керек. Кернеу: 5В. LED кернеуі: 2В. LED тоғы: 20mA.",q:"Ом заңы: R=(Vcc-Vled)/Iled. Әр LED үшін резистор мәнін есептеңіз. Тізбект сипаттаңыз."}
+     ],
+     quiz:[
+      {q:"Arduino Uno-да қанша цифрлық пин бар?",opts:["8","10","14","20"],a:2},
+      {q:"PWM дегеніміз не?",opts:["Pulse Width Modulation","Power Width Management","Programmed Work Mode","Parallel Wire Method"],a:0},
+      {q:"HC-SR04 нені өлшейді?",opts:["Температура","Жарық","Қашықтық","Дыбыс"],a:2},
+      {q:"Серво мотор қандай бұрышта тоқтайды?",opts:["0-90°","0-180°","0-270°","0-360°"],a:1},
+      {q:"PIR датчигі нені анықтайды?",opts:["Температура","Жарық","Инфрақызыл қозғалыс","Дыбыс"],a:2},
+      {q:"ESP32 ерекшелігі?",opts:["Тек USB","WiFi/Bluetooth кіріктірілген","Ең арзан","Ең жылдам"],a:1},
+      {q:"LiPo батареясының кернеуі?",opts:["1.5В","3.7-11.1В","12В","220В"],a:1}
+     ]},
+    {id:"4b",title:"Роботтың құрылымдық схемасын салу",goal:"Роботтың блок-схемасы мен принципиалды сызбасын жасау",
+     tasks:[
+      {name:"Өрт сөндіру роботы",desc:"Автоматты өрт сөндіру роботының блок-схемасын жасаңыз.",scenario:"Роботика клубы 3 айда бір робот жасайды. Идея: Автоматты өрт сөндіру роботы.",q:"а) Мақсаты; б) 5+ функциясы; в) Компоненттері; г) Блок-схемасы; д) Команда рольдері."},
+      {name:"Директорға презентация",desc:"5 минуттық презентация жоспарын жасаңыз.",scenario:"Директор роботика жобасына 100,000 теңге бөлгісі келеді. Сізге 5 минут берілген.",q:"1) Мәселе (1 мин); 2) Шешім (1 мин); 3) Техника (1 мин); 4) Бюджет (1 мин); 5) Болашақ (1 мин). Әр бөлімде 3 тезис жазыңыз."}
+     ],
+     quiz:[
+      {q:"Шаговый мотор ерекшелігі?",opts:["Жоғары жылдамдық","Нақты қадаммен айналыс","Тыныш","Арзан"],a:1},
+      {q:"L298N не?",opts:["Датчик","Мотор драйвері","Контроллер","Батарея"],a:1},
+      {q:"Кері байланыс (feedback) не үшін?",opts:["Жылдамдықты арттыру","Нәтижені бақылап, түзету","Батарея үнемдеу","Дыбыс шығару"],a:1},
+      {q:"3D принтер қандай мотор?",opts:["DC","Серво","Шаговый","Пневмо"],a:2},
+      {q:"Arduino GND нені білдіреді?",opts:["5В","3.3В","Жер (нуль)","Цифрлық кіріс"],a:2},
+      {q:"MPU-6050 не өлшейді?",opts:["Температура мен ылғалдық","Бұрыш пен үдеу","Жарық пен дыбыс","Магнит"],a:1},
+      {q:"Breadboard не үшін?",opts:["Кодты сақтау","Дәнекерсіз тізбек жасау","Батарея заряды","Программалау"],a:1}
+     ]}
+  ]},
+
+  {id:5, title:"Электрондық компоненттер және микроконтроллерлер", topics:["Arduino, Raspberry Pi","Қосылу принциптері"],
+   content:`<div class="lsec"><h2 class="lsec-title">Электрондық схема негіздері</h2>
+<div class="callout blue"><div class="c-title">📐 Ом заңы</div><div class="c-text">U = I × R. Мысал: 5В кернеуде 100Ом кедергі арқылы: I = 5/100 = 50mA</div></div>
+<p class="ltext">Схемаларда компоненттер тізбектей (series) немесе параллель қосылады.</p></div>
+<div class="lsec"><h2 class="lsec-title">Arduino Uno</h2>
+<table class="ltable"><tr><th>Сипаттама</th><th>Uno</th><th>Mega</th><th>Nano</th></tr>
+<tr><td>Процессор</td><td>ATmega328P</td><td>ATmega2560</td><td>ATmega328</td></tr>
+<tr><td>Цифрлық пин</td><td>14</td><td>54</td><td>22</td></tr>
+<tr><td>Аналогтық пин</td><td>6</td><td>16</td><td>8</td></tr>
+<tr><td>Баға</td><td>~$10</td><td>~$20</td><td>~$5</td></tr></table>
+<div class="callout blue"><div class="c-title">💻 LED Blink коды</div><div class="c-text" style="font-family:monospace;white-space:pre-wrap;font-size:.82rem">void setup() { pinMode(13, OUTPUT); }
+void loop() {
+  digitalWrite(13, HIGH); delay(1000);
+  digitalWrite(13, LOW);  delay(1000);
+}</div></div></div>
+<div class="lsec"><h2 class="lsec-title">Қосылу принциптері</h2>
+<ul class="llist"><li>GND — барлық компоненттің GND бірге қосылуы міндетті</li><li>LED-ті резистор арқылы ғана қосыңыз</li><li>Мотор L298N мотор драйвері арқылы қосылады</li><li>Алдымен Breadboard-да тексеріңіз</li><li>LED, конденсатор полярлығын ауыстырмаңыз</li></ul></div>`,
+   seminars:[
+    {id:"5a",title:"Arduino платасын танып-білу",goal:"Arduino Uno-ның компоненттерін физикалық танып, функцияларын үйрену",
+     tasks:[
+      {name:"Arduino картасы",desc:"Arduino Uno-ның барлық элементтерін сипаттаңыз.",scenario:"Жаңа студент ретінде Arduino Uno берілді. Мұғалімге барлық элементтерді таныстыру керек.",q:"а) USB порт; б) Қуат ұяшығы; в) Пиндер 0-13; г) A0-A5; д) PWM пиндер; е) GND, 5V, 3.3V; ж) Reset батырмасы."},
+      {name:"Код талдауы",desc:"Берілген Arduino кодын жолма-жол түсіндіріңіз.",scenario:"Коментарийсіз код берілген. Жаңа оқушыларға түсіндіру керек.",q:"Мына кодты жолма-жол түсіндіріңіз:\nvoid setup(){Serial.begin(9600); pinMode(7,INPUT);}\nvoid loop(){int v=digitalRead(7); if(v==HIGH){Serial.println(\"Pressed!\"); delay(500);}}"}
+     ],
+     quiz:[
+      {q:"setup() функциясы қашан орындалады?",opts:["Үнемі","Тек бір рет","Сигнал келгенде","Батарея ауыстырғанда"],a:1},
+      {q:"analogRead() қандай мән қайтарады?",opts:["0 немесе 1","0-255","0-1023","0-4095"],a:2},
+      {q:"Serial.begin(9600) нені орнатады?",opts:["Жарық жылдамдығы","Serial байланыс жылдамдығы","WiFi жылдамдығы","Мотор жылдамдығы"],a:1},
+      {q:"delay(1000) нені білдіреді?",opts:["1 мкс","1 мс","1 секунд","1 минут"],a:2},
+      {q:"Arduino Uno сағат жиілігі?",opts:["8 MHz","16 MHz","32 MHz","64 MHz"],a:1},
+      {q:"INPUT_PULLUP не үшін?",opts:["Пинді шығыс ету","Ішкі резистор арқылы кіріс","Макс ток","Аналогтық режим"],a:1},
+      {q:"digitalWrite(13,HIGH) нені орындайды?",opts:["13-пиннен ток оқиды","13-пинге 5В береді","13-пинді өшіреді","13-пинді INPUT ету"],a:1}
+     ]},
+    {id:"5b",title:"LED қосу және басқару",goal:"Arduino арқылы LED-ті бақылауды практикада меңгеру",
+     tasks:[
+      {name:"LED жобасы",desc:"3 түрлі LED бақылау режимін жасаңыз.",scenario:"Мектеп дискотекасына жарықтандыру жүйесі керек. Arduino арқылы: 1) Баяу жыпылықтату (1сек); 2) Жылдам (0.2сек); 3) Толқын (3 LED кезекпен).",q:"3 режим үшін псевдокод жазыңыз. Мысал: 'setup-та пиндерді OUTPUT ет, 1-LED қос, 1сек күт...'"},
+      {name:"Потенциометр + LED",desc:"Потенциометр арқылы LED жарықтығын реттеңіз.",scenario:"Ақылды бөлме жарығы жасайсыз. Потенциометрді бұрған сайын LED жарқырауы өзгереді (PWM).",q:"а) Қалай қосасыз? б) analogRead() мен analogWrite() мәндері? в) 0-1023 → 0-255 аудару формуласы?"}
+     ],
+     quiz:[
+      {q:"LED тікелей пинге қоссаңыз не болады?",opts:["Жақсы жанады","LED немесе Arduino бұзылады","Ештеңе болмайды","Жарқырайды"],a:1},
+      {q:"R=(5-2)/0.02=? (Ом заңы, LED резисторы)",opts:["100Ом","150Ом","220Ом","470Ом"],a:1},
+      {q:"analogWrite() қандай мән?",opts:["0-1","0-255","0-1023","0-5"],a:1},
+      {q:"PWM нені реттейді?",opts:["Цифрлық сигнал","Аналогтық мән (0-255)","Байланыс","Аналогтық оқу"],a:1},
+      {q:"LED аноды мен катоды?",opts:["Аноды қысқа","Аноды ұзын","Екеуі бірдей","Рең арқылы"],a:1},
+      {q:"tone() функциясы не?",opts:["Жарық","Дыбыс","Мотор","Мәліметтер"],a:1},
+      {q:"Breadboard (нан тақтайша) не үшін?",opts:["Кодты сақтау","Дәнекерсіз тізбек","Батарея заряды","Программалау"],a:1}
+     ]}
+  ]},
+
+  {id:6, title:"Сенсорлар және ақпаратты қабылдау жүйелері", topics:["Ультрадыбыс, жарық, температура"],
+   content:`<div class="lsec"><h2 class="lsec-title">Датчик жұмысының принципі</h2>
+<p class="ltext">Датчик — физикалық шаманы электрлік сигналға айналдыратын преобразователь. Датчиктерсіз робот «соқыр» және «сезімсіз» болар еді.</p></div>
+<div class="lsec"><h2 class="lsec-title">Ультрадыбыс датчигі HC-SR04</h2>
+<table class="ltable"><tr><th>Параметр</th><th>Мән</th></tr>
+<tr><td>Өлшеу диапазоны</td><td>2 - 400 см</td></tr>
+<tr><td>Кернеу</td><td>5В</td></tr>
+<tr><td>Дәлдік</td><td>±3 мм</td></tr>
+<tr><td>Пиндер</td><td>VCC, GND, Trig, Echo</td></tr></table>
+<div class="callout blue"><div class="c-title">📐 Формула</div><div class="c-text">Қашықтық (см) = (Echo мкс × 0.034) / 2</div></div></div>
+<div class="lsec"><h2 class="lsec-title">Температура датчиктері</h2>
+<table class="ltable"><tr><th>Параметр</th><th>DHT11</th><th>DHT22</th></tr>
+<tr><td>Температура</td><td>0-50°C</td><td>-40-80°C</td></tr>
+<tr><td>Дәлдік</td><td>±2°C</td><td>±0.5°C</td></tr>
+<tr><td>Баға</td><td>~$2</td><td>~$5</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Жарық датчиктері</h2>
+<ul class="llist"><li><strong>LDR</strong> — жарыкта кедергі азаяды, аналогтық</li><li><strong>BH1750</strong> — цифрлық, люкспен өлшейді</li><li><strong>IR датчик</strong> — сызықты ізде үшін</li></ul>
+<div class="callout green"><div class="c-title">✅ Кеңес</div><div class="c-text">Serial.begin(9600) және Serial.println(value) арқылы датчик деректерін Serial Monitor-да бақылаңыз.</div></div></div>`,
+   seminars:[
+    {id:"6a",title:"Сенсорларды қосу тәжірибесі",goal:"Датчиктерді Arduino-ға дұрыс қосу және деректерді оқу",
+     tasks:[
+      {name:"Ауа-райы станциясы",desc:"Мектеп ауа-райы станциясы үшін датчиктер таңдаңыз.",scenario:"Ауылдық мектепте ауа-райы станциясы керек: температура, ылғалдық, жарық, желдің жылдамдығы өлшенеді. LCD экранда көрсетіледі.",q:"а) 4 датчик — модель, баға, мінездемелер; б) Серверге жіберу: ESP32 vs WiFi shield; в) LCD vs OLED — қайсысы тиімді?"},
+      {name:"Калибрлеу",desc:"Температура датчигін калибрлеңіз.",scenario:"DHT11 шынайы термометрден 2°C жоғары көрсетеді. Жүйелік қателік (offset).",q:"а) Код арқылы қалай шешесіз? б) Датчикті орналастыруда нені ескеру керек? в) Калибрлеу неліктен маңызды — 3 мысал."}
+     ],
+     quiz:[
+      {q:"HC-SR04-тің Trig пині?",opts:["Деректер алу","Ультрадыбыс шығару","Қуат","GND"],a:1},
+      {q:"Қашықтық формуласы?",opts:["Уақыт / жарық","(Echo мкс × 0.034) / 2","Echo × 343","Trig / 2"],a:1},
+      {q:"DHT22 DHT11-ден айырмашылығы?",opts:["Арзан","Дәлірек, кеңірек диапазон","Бірдей","Баяу"],a:1},
+      {q:"LDR жарыққа реакциясы?",opts:["Жарықта кедергі артады","Жарықта кедергі азаяды","Реакция жоқ","Тұрақты"],a:1},
+      {q:"1-wire протоколы мысалы?",opts:["I2C","SPI","DHT11","UART"],a:2},
+      {q:"Шуылды деректерді фильтрлеу тәсілі?",opts:["Жылжымалы орташа","Максималды мән","Минималды мән","Кездейсоқ"],a:0},
+      {q:"Serial Monitor не үшін?",opts:["Код жазу","Датчик деректерін бақылау","Батарея заряды","Программалау"],a:1}
+     ]},
+    {id:"6b",title:"Сенсор көрсеткіштерін оқу",goal:"Serial Monitor арқылы датчик деректерін оқуды меңгеру",
+     tasks:[
+      {name:"Теплица мониторингі",desc:"Мектеп серасы үшін бақылау жүйесін жобалаңыз.",scenario:"Температура 20-25°C, ылғалдық 60-80% болуы керек. Шек асса — хабарлама беру керек.",q:"а) Датчик таңдау; б) if(temp>25) нені орындайды? в) Хабарламаны қалай жіберуге болады? (LED, buzzer, SMS, Telegram — 4 жол)"},
+      {name:"Деректерді салыстыру",desc:"Екі датчиктің дәлдігін салыстырыңыз.",scenario:"DHT11: 22,23,22,24,22,23,23,22,24,23. DS18B20: 22.1,22.8,22.3,23.5,22.0,22.6,22.9,22.2,23.4,22.7",q:"а) Орташа мәндерді есептеңіз; б) Макс/мин табыңыз; в) Қайсысы дәлірек?"}
+     ],
+     quiz:[
+      {q:"DS18B20 ерекшелігі?",opts:["Ылғалдық","Нақты температура, сулы ортада жұмыс","Жарық","Қашықтық"],a:1},
+      {q:"I2C неше сым?",opts:["1","2 (SDA, SCL)","4","6"],a:1},
+      {q:"analogRead() қандай пинде?",opts:["Цифрлық","A0-A5","Қуат","PWM"],a:1},
+      {q:"Serial.println() мен Serial.print() айырмашылығы?",opts:["Ештеңе","println жолды аударады","print жылдамырақ","println тек сандар"],a:1},
+      {q:"10 өлшемнің орташасын алу неліктен тиімді?",opts:["Кездейсоқ қателікті азайту","Тез есептеу","Батарея үнемдеу","Жазу"],a:0},
+      {q:"Теплица үшін ең маңызды 2 датчик?",opts:["LDR + HC-SR04","DHT22 + CO2","PIR + LDR","Жалын + дыбыс"],a:1},
+      {q:"Offset компенсациясы нені білдіреді?",opts:["Датчикті ауыстыру","Тұрақты қателікті кодта түзету","Датчикті суытту","Жаңа кітапхана"],a:1}
+     ]}
+  ]},
+
+  {id:7, title:"Атқарушы құрылғылар (моторлар, сервоприводтар)", topics:["Қозғалыс механизмдері"],
+   content:`<div class="lsec"><h2 class="lsec-title">Актуаторлар туралы</h2>
+<p class="ltext">Актуатор — электрлік сигналды механикалық қозғалысқа айналдыратын қондырғы. Роботтың «бұлшық еттері».</p>
+<div class="callout amber"><div class="c-title">⚠️ Маңызды</div><div class="c-text">DC моторды тікелей Arduino пинге қоспаңыз! Мотор 500mA ток тарта алады, пин тек 40mA береді. L298N драйверін пайдаланыңыз.</div></div></div>
+<div class="lsec"><h2 class="lsec-title">Мотор түрлері</h2>
+<table class="ltable"><tr><th>Түрі</th><th>Артықшылығы</th><th>Мысал</th></tr>
+<tr><td>DC Мотор</td><td>Жылдам, оңай</td><td>Robot Car дөңгелегі</td></tr>
+<tr><td>Серво (SG90)</td><td>Нақты 0-180°</td><td>Роботтың қолы</td></tr>
+<tr><td>Шаговый (NEMA17)</td><td>Нақты қадам</td><td>3D принтер</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Қозғалыс механизмдері</h2>
+<table class="ltable"><tr><th>Механизм</th><th>Артықшылығы</th><th>Мысал</th></tr>
+<tr><td>Дөңгелекті</td><td>Жылдам</td><td>Robot Car</td></tr>
+<tr><td>Гусеницалы</td><td>Кедір-бұдыр жер</td><td>Танк роботы</td></tr>
+<tr><td>Аяқты</td><td>Кез-келген жер</td><td>Spot</td></tr>
+<tr><td>Ұшатын</td><td>3D қозғалыс</td><td>Дрон</td></tr></table></div>`,
+   seminars:[
+    {id:"7a",title:"Мотор түрлерін салыстыру",goal:"DC, Серво, Шаговый моторлардың айырмашылықтарын зерттеу",
+     tasks:[
+      {name:"Мотор таңдау",desc:"5 жоба үшін дұрыс мотор таңдаңыз.",scenario:"5 жоба: 1) Лабиринт robot car; 2) 2 буынды қол; 3) 3D принтер Z-осі; 4) Вентилятор; 5) Есік ашу.",q:"Әр жоба үшін: а) Мотор түрі; б) Нақты модель; в) Неліктен? 2-3 себеп."},
+      {name:"H-Bridge талдауы",desc:"L298N мотор драйверін сипаттаңыз.",scenario:"L298N-ді Arduino-ға қосып, DC мотор алға/артқа жүрісін іске асыру керек.",q:"а) IN1,IN2,IN3,IN4 пиндер; б) ENA,ENB пиндер; в) Алға жүруде IN1=HIGH, IN2=?; г) PWM арқылы жылдамдық принципі."}
+     ],
+     quiz:[
+      {q:"L298N нені орындайды?",opts:["Датчик оқиды","H-Bridge мотор драйвері","WiFi байланыс","Температура"],a:1},
+      {q:"SG90 серво максимал бұрышы?",opts:["90°","120°","180°","360°"],a:2},
+      {q:"NEMA17 — 1 айналым = қанша қадам?",opts:["100","200","400","800"],a:1},
+      {q:"3D принтерде қандай мотор?",opts:["DC","Серво","Шаговый","Соленоид"],a:2},
+      {q:"Роботтың қолы үшін ең тиімді?",opts:["DC","Серво","Шаговый","Пневматика"],a:1},
+      {q:"Дрон (квадрокоптер) қандай мотор?",opts:["Серво","Шаговый","Brushless DC","Соленоид"],a:2},
+      {q:"PWM арқылы DC мотор жылдамдығын реттеу мүмкін бе?",opts:["Иә","Жоқ","Тек арнайы драйвермен","Тек Серво-да"],a:0}
+     ]},
+    {id:"7b",title:"Роботты қозғалысқа келтіру",goal:"DC мотор арқылы robot car қозғалысын программалау",
+     tasks:[
+      {name:"Қозғалыс алгоритмі",desc:"Robot car-ның 4 қозғалыс алгоритмін жазыңыз.",scenario:"WRO тапсырмасы: Робот 1м алға → 90° оңға → 1м алға → тоқта.",q:"forward(speed,time), backward(speed,time), turnRight(time), turnLeft(time), stop() функцияларын псевдокод арқылы жазыңыз."},
+      {name:"PID бақылауы",desc:"PID алгоритмін түсіндіріңіз.",scenario:"Сызықты ізде роботы. IR датчик сызықтан ауытқуды анықтайды. Мотор жылдамдығын PID реттейді.",q:"PID (Proportional, Integral, Derivative) ашыңыз. Сызықтан 2 см оңға ауытқыса P=2×10=20. Нақты сценарий бойынша P, I, D-ны қалай пайдаланасыз?"}
+     ],
+     quiz:[
+      {q:"Robot car алға: IN1,IN2 мәні?",opts:["HIGH,HIGH","LOW,LOW","HIGH,LOW","LOW,HIGH"],a:2},
+      {q:"PID-тегі P?",opts:["Proportional","Power","Parallel","Periodic"],a:0},
+      {q:"Robot car оңға бұрылу үшін?",opts:["Оң дөңгелек тез","Сол дөңгелек тез","Екеуі тоқтайды","Артқа жүреді"],a:1},
+      {q:"PWM=0 болса мотор?",opts:["Толық жылдамдық","Жарты","Тоқтаған","Артқа"],a:2},
+      {q:"Line follower датчигі?",opts:["Ультрадыбыс","IR сызық","Температура","Жалын"],a:1},
+      {q:"Encoder нені өлшейді?",opts:["Температура","Мотор айналым жылдамдығы","Жарық","Дыбыс"],a:1},
+      {q:"Танк роботы 90° бұрылу?",opts:["Бір гусеница тоқтату","Екеуін айналдыру","Кері бағыт","Серво"],a:0}
+     ]}
+  ]},
+
+  {id:8, title:"Роботты басқару алгоритмдері", topics:["Негізгі командалар","Шарт және цикл"],
+   content:`<div class="lsec"><h2 class="lsec-title">Алгоритм дегеніміз не?</h2>
+<p class="ltext">Алгоритм — белгілі бір мәселені шешуге арналған нақты, тізбектелген нұсқаулар жиынтығы. Жақсы алгоритм: нақты, тізбектелген, шектеулі қадамдардан тұрады.</p>
+<table class="ltable"><tr><th>Тип</th><th>Сипаттама</th><th>Мысал</th></tr>
+<tr><td>Сызықтық</td><td>Кезекпен орындалады</td><td>Алға 1м, тоқта</td></tr>
+<tr><td>Тармақталған</td><td>Шартқа байланысты</td><td>Кедергі болса тоқта</td></tr>
+<tr><td>Циклдік</td><td>Қайталайды</td><td>Сызықты ізде</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">if-else операторы</h2>
+<div class="callout blue"><div class="c-title">💻 Мысал</div><div class="c-text" style="font-family:monospace;white-space:pre-wrap;font-size:.82rem">int d = measureDistance();
+if (d < 15) { stop(); turnRight(); }
+else if (d < 30) { slowDown(); }
+else { forward(); }</div></div></div>
+<div class="lsec"><h2 class="lsec-title">Цикл операторлары</h2>
+<div class="callout blue"><div class="c-title">💻 while және for</div><div class="c-text" style="font-family:monospace;white-space:pre-wrap;font-size:.82rem">while (lineDetected()) { followLine(); }
+for (int i = 0; i < 5; i++) { blinkLED(); delay(200); }</div></div>
+<p class="ltext">Arduino-дағы loop() = шексіз while(true) цикл.</p></div>`,
+   seminars:[
+    {id:"8a",title:"Алгоритм құру (сызықтық басқару)",goal:"Нақты тапсырмалар үшін блок-схема мен псевдокод жасау",
+     tasks:[
+      {name:"Склад роботы",desc:"Склад роботының жұмыс алгоритмінің блок-схемасын жасаңыз.",scenario:"Робот А нүктесінен В нүктесіне тауар жеткізеді. Жол 10сек, 1-бұрылыс 5сек, 2-бұрылыс 5сек, соңғы 8сек.",q:"Блок-схема: Бастау → нақты қадамдар → Аяқтау. delay() арқылы уақытты пайдаланыңыз. Кем дегенде 8 блок."},
+      {name:"Кедергіден аулақ",desc:"Кедергіден аулақ алгоритмін псевдокод арқылы жазыңыз.",scenario:"Робот бөлмеде еркін қозғалады. Алда кедергі → оңға. Оңда да кедергі → солға. Барлық жерде → артқа.",q:"Толық алгоритм: датчик оқу → шарт → іс-әрекет. 4+ шарт жазыңыз. HC-SR04 пайдаланыңыз."}
+     ],
+     quiz:[
+      {q:"Arduino loop() нені білдіреді?",opts:["Тек бір рет","Шексіз цикл","Шарт болса","Таймер"],a:1},
+      {q:"switch-case нені орындайды?",opts:["Цикл","Рекурсия","Бірнеше шарт тексеру","Функция"],a:2},
+      {q:"A* алгоритмі нені іздейді?",opts:["Кедергіні","Ең қысқа жолды","Жылдам жолды","Кездейсоқ жолды"],a:1},
+      {q:"while(true) нені білдіреді?",opts:["Тек бір рет","Шарт дұрыс","Шексіз цикл","Орындалмайды"],a:2},
+      {q:"Сызықтық алгоритм?",opts:["Шартты тексереді","Қадамдар кезекпен","Өзін шақырады","Циклде"],a:1},
+      {q:"Bug алгоритмі нені білдіреді?",opts:["Код қателігі","Кедергіні айналып өту","Датчик оқу","Мотор басқару"],a:1},
+      {q:"for(int i=0;i<5;i++) неше рет орындалады?",opts:["4","5","6","10"],a:1}
+     ]},
+    {id:"8b",title:"Шартты оператор арқылы басқару",goal:"if-else операторларын роботтік тапсырмаларда пайдалану",
+     tasks:[
+      {name:"Ақылды светофор",desc:"Arduino арқылы ақылды жол жарығын жобалаңыз.",scenario:"Аулада PIR қозғалысты анықтаса — жасыл жанады, 5сек → сары, 3сек → қызыл. Ультрадыбыс 100см-нен жақын болса — дыбыс береді.",q:"if-else алгоритмі, компоненттер тізімі, уақыт delay() арқылы жазыңыз."},
+      {name:"Серво потенциометр",desc:"Потенциометр арқылы серво қолды басқарыңыз.",scenario:"Потенциометр 0-1023, серво бұрышы 0-180°.",q:"а) Аудару формуласы; б) if-else: 0-341→30°, 342-682→90°, 683-1023→150°; в) Псевдокод."}
+     ],
+     quiz:[
+      {q:"if(x>5 && y<10) — && нені білдіреді?",opts:["немесе","және","теріс","тең"],a:1},
+      {q:"map(512, 0, 1023, 0, 180) = ?",opts:["90","128","256","45"],a:0},
+      {q:"switch-case-де break; нені орындайды?",opts:["Программаны тоқтатады","case блогынан шығады","Цикл тоқтатады","Функциядан шығады"],a:1},
+      {q:"PIR датчигі мән беруі үшін?",opts:["Жарық","Қозғалыс","Температура","Дыбыс"],a:1},
+      {q:"5 LED кезекпен — ең тиімді?",opts:["5 if-else","for + массив","5 функция","while"],a:1},
+      {q:"digitalRead() HIGH мәні нені білдіреді?",opts:["0В","2.5В","5В","Белгісіз"],a:2},
+      {q:"PWM мәні 127 ≈ ?",opts:["0%","25%","50%","75%"],a:2}
+     ]}
+  ]},
+
+  {id:9, title:"Бағдарламалау ортасы және визуалды кодтау", topics:["Scratch, Blockly","STEM сабақтарында"],
+   content:`<div class="lsec"><h2 class="lsec-title">Визуалды программалау</h2>
+<p class="ltext">Визуалды программалау — блоктарды тіркестіру арқылы программа жасау тәсілі. Синтаксис қателіктері болмайды, алгоритм визуалды көрінеді.</p>
+<table class="ltable"><tr><th>Платформа</th><th>Жасаушы</th><th>Жас</th><th>Мақсат</th></tr>
+<tr><td>Scratch</td><td>MIT</td><td>8-16</td><td>Анимация, ойын</td></tr>
+<tr><td>mBlock</td><td>Makeblock</td><td>8+</td><td>Arduino/micro:bit</td></tr>
+<tr><td>Blockly</td><td>Google</td><td>10+</td><td>Жалпы алгоритм</td></tr>
+<tr><td>Code.org</td><td>Code.org</td><td>6+</td><td>Мектеп программалауы</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Scratch блоктары</h2>
+<table class="ltable"><tr><th>Блок</th><th>Функциясы</th><th>Түсі</th></tr>
+<tr><td>Motion</td><td>Sprite қозғалысы</td><td>Көк</td></tr>
+<tr><td>Events</td><td>Іске қосу шарты</td><td>Сары</td></tr>
+<tr><td>Control</td><td>Шарт, цикл</td><td>Қоңыр-сары</td></tr>
+<tr><td>Variables</td><td>Айнымалылар</td><td>Қызыл-қоңыр</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">STEM сабақтарында</h2>
+<div class="callout amber"><div class="c-title">⚡ Мысал</div><div class="c-text">8-сынып математика. Бұрыш тақырыбы. Scratch turtle graphics: 'repeat(n){move 100; turn(360/n)degrees}' — n-бұрышты сызу.</div></div></div>`,
+   seminars:[
+    {id:"9a",title:"Scratch-та алғашқы робот жобасы",goal:"Scratch арқылы интерактивті робот симуляциясын жасау",
+     tasks:[
+      {name:"Scratch жобасы",desc:"Scratch-та пернетақтамен басқарылатын робот жасаңыз.",scenario:"Scratch.mit.edu-да жоба жасайсыз. Жоғары жебе — алға, төмен — артқа, солға/оңға — бұрыл. Кедергіге тисе — кері сияды.",q:"а) [up arrow]→change y; б) [left arrow]→turn; в) if touching[red]→go to[start]. Сценарийді толық сипаттаңыз."},
+      {name:"Математика сабағы",desc:"Scratch пайдаланып 45 минуттық математика сабағы жасаңыз.",scenario:"7-сынып. Пифагор теоремасы. Scratch арқылы а²+b²=c² визуалды дәлелдеу.",q:"а) SMART мақсат; б) Визуализация — sprite, анимация; в) Оқушы тапсырмасы; г) Бағалау критерийі."}
+     ],
+     quiz:[
+      {q:"Scratch кім жасады?",opts:["Harvard","Stanford","MIT","Oxford"],a:2},
+      {q:"mBlock не үшін?",opts:["Веб дизайн","Arduino/micro:bit","Математика ойыны","Сурет"],a:1},
+      {q:"Blockly кімнің жасамасы?",opts:["Apple","Microsoft","Google","MIT"],a:2},
+      {q:"Scratch-та «repeat 10»?",opts:["10 секунд","10 рет қайталау","10 қадам","10 балл"],a:1},
+      {q:"Turtle graphics — не?",opts:["Тасбақа ойыны","Программадағы графика сызу тәсілі","AI","Датчик"],a:1},
+      {q:"Code.org не?",opts:["Ойын","Мектеп программалау платформасы","Ақылды үй","Social"],a:1},
+      {q:"STEM сабағында Scratch мақсаты?",opts:["Уақыт өткізу","Теорияны визуалды практикамен байланыстыру","Ойнату","Тест"],a:1}
+     ]},
+    {id:"9b",title:"Визуалды бағдарламалау тапсырмалары",goal:"Blockly арқылы алгоритмдер жасау",
+     tasks:[
+      {name:"Лабиринт алгоритмі",desc:"Blockly-де лабиринт алгоритмін жасаңыз.",scenario:"Стрелка лабиринттен өтуі керек: Жоғары → Оңға → Жоғары ×3 → Оңға → Жоғары → Нысан.",q:"Blockly блоктарымен маршрутты сипаттаңыз. repeat блогы мен функция жасаңыз."},
+      {name:"Python аударма",desc:"Scratch блогын Python-ға аударыңыз.",scenario:"Мұғалім тапсырмасы: Scratch-тағы кодты Python-ға аудару.",q:"[green flag][set x=0][repeat 10][change x by 5][wait 0.1] — Python-ға аударыңыз. Жолма-жол түсіндіріңіз."}
+     ],
+     quiz:[
+      {q:"Python-да for цикл?",opts:["for(i=0;i<10;i++)","for i in range(10):","repeat(10)","loop 10"],a:1},
+      {q:"Blockly блоктары қандай тілге аударылады?",opts:["Тек Python","Тек JS","Python, JS, PHP, Dart","Тек C++"],a:2},
+      {q:"Scratch-та «forever»?",opts:["1 сек","10 рет","Шексіз цикл","100 рет"],a:2},
+      {q:"Tinkercad Circuits не үшін?",opts:["3D","Онлайн Arduino симуляция","Веб сайт","Музыка"],a:1},
+      {q:"Scratch-тан Python-ға ауысу неліктен маңызды?",opts:["Scratch баяу","Python нақты тіл","Scratch тегін емес","Python жеңіл"],a:1},
+      {q:"mBlock ерекшелігі?",opts:["Тек анимация","Arduino-ны визуалды программалауға болады","Тек ойын","Тек математика"],a:1},
+      {q:"Snap! кімнің жасамасы?",opts:["MIT","Google","UC Berkeley","Stanford"],a:2}
+     ]}
+  ]},
+
+  {id:10, title:"Arduino IDE арқылы роботты бағдарламалау", topics:["Код құрылымы","Практикалық мысалдар"],
+   content:`<div class="lsec"><h2 class="lsec-title">Arduino функциялары</h2>
+<table class="ltable"><tr><th>Функция</th><th>Мысал</th><th>Сипаттама</th></tr>
+<tr><td>pinMode()</td><td>pinMode(7,OUTPUT)</td><td>Пин режимі</td></tr>
+<tr><td>digitalWrite()</td><td>digitalWrite(7,HIGH)</td><td>Цифрлық жазу</td></tr>
+<tr><td>analogRead()</td><td>analogRead(A0)</td><td>0-1023 оқу</td></tr>
+<tr><td>analogWrite()</td><td>analogWrite(9,128)</td><td>PWM 0-255</td></tr>
+<tr><td>delay()</td><td>delay(1000)</td><td>мс күту</td></tr>
+<tr><td>map()</td><td>map(v,0,1023,0,180)</td><td>Диапазон масштабтау</td></tr>
+<tr><td>millis()</td><td>millis()</td><td>Іске қосылғаннан мс</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Кітапханалар</h2>
+<ul class="llist"><li><strong>Servo.h</strong> — серво мотор</li><li><strong>DHT.h</strong> — DHT11/22</li><li><strong>Wire.h</strong> — I2C</li><li><strong>LiquidCrystal.h</strong> — LCD</li><li><strong>NewPing.h</strong> — HC-SR04</li></ul></div>
+<div class="lsec"><h2 class="lsec-title">Debugging</h2>
+<div class="callout green"><div class="c-title">✅ Кеңестер</div><div class="c-text">1) Serial.println() арқылы мәндерді бақылаңыз; 2) Бөліп тексеріңіз; 3) LED арқылы шарт тексеріңіз; 4) Arduino Forum-да іздеңіз.</div></div></div>`,
+   seminars:[
+    {id:"10a",title:"Arduino IDE код жазу",goal:"Arduino IDE арқылы нақты жобаларды программалау",
+     tasks:[
+      {name:"Термометр",desc:"DHT11 мен LCD арқылы цифрлық термометр жасаңыз.",scenario:"Мектеп теплицасы. Температура 25°C асса — вентилятор қосылсын, 15°C төмен — жылытқыш.",q:"а) DHT.h пайдаланыңыз; б) LCD-ге мәндер шығарыңыз; в) if-else мотор басқаруы; г) Код алгоритмі псевдокодпен."},
+      {name:"LED матрица",desc:"8 LED кезекпен «бегущая строка».",scenario:"Мектеп кіреберісіне «Қош келдіңіздер!» жарық жазуы.",q:"а) 8 LED пиндер 2-9; б) for(i=2;i<=9;i++) кезекпен; в) Жылдамдықты parameter арқылы реттеу."}
+     ],
+     quiz:[
+      {q:"map(512,0,1023,0,180) = ?",opts:["90","128","256","45"],a:0},
+      {q:"millis() нені өлшейді?",opts:["Секунд","Мс, іске қосылғаннан","Мкс","Температура"],a:1},
+      {q:"#include <Servo.h> нені орындайды?",opts:["Серво сатып алу","Серво кітапхана қосу","Серво басқару","Серво тексеру"],a:1},
+      {q:"Serial.begin(9600) параметрі?",opts:["Пин","Байт/с жылдамдық","Кернеу","Температура"],a:1},
+      {q:"LiquidCrystal.h не үшін?",opts:["LED","LCD экран","Серво","DHT11"],a:1},
+      {q:"INPUT_PULLUP ашық болса мәні?",opts:["0","LOW","HIGH (1)","1023"],a:2},
+      {q:"delayMicroseconds(1000) = ?",opts:["1 сек","1 мс","1000 мкс","0.001 сек"],a:2}
+     ]},
+    {id:"10b",title:"Робот қозғалысын кодтау",goal:"Robot car толық қозғалыс алгоритмін программалау",
+     tasks:[
+      {name:"Квадрат маршрут",desc:"Robot car квадрат жүруін кодтаңыз.",scenario:"WRO: 2сек алға → 90° оңға → 2сек алға → 90° оңға → 2сек → 90° → 2сек → тоқта.",q:"moveForward(speed,ms), turnRight(ms), stop() функцияларын псевдокодпен. loop()-та квадрат маршрут."},
+      {name:"Obstacle avoidance",desc:"HC-SR04 мен серво арқылы кедергіден аулақ.",scenario:"Алдыда кедергі → тоқта → серво оңға (90°) бақыла → оңда да болса солға → еркін жақты таңда.",q:"а) measureDistance(); б) Алға жүру; в) Кедергі 15см болса алгоритм; г) Жақ таңдау."}
+     ],
+     quiz:[
+      {q:"NewPing кітапханасының артықшылығы?",opts:["Арзан","Оңай, timeout бар","Жылдам","Бейне"],a:1},
+      {q:"pulseIn() функциясы не?",opts:["Pulse уақытын өлшейді","Ток береді","Мотор айналдырады","LED"],a:0},
+      {q:"L298N ENA пині?",opts:["Бағыт","Жылдамдық (PWM)","GND","VCC"],a:1},
+      {q:"90° бұрылу уақытын анықтау?",opts:["Формула","Эксперимент","Датчик","Сатушы"],a:1},
+      {q:"Robot car алға: 2 мотор?",opts:["Оңға бұрылады","Солға бұрылады","Алға жүреді","Артқа"],a:2},
+      {q:"Серво арқылы HC-SR04 айналдыру не береді?",opts:["Жылдамдық","Кеңейтілген скан аймағы","Дәлдік","Батарея"],a:1},
+      {q:"Obstacle avoidance-та ең бірінші қадам?",opts:["Тоқтату","Бұрылу","Өлшеу (measure)","Артқа"],a:2}
+     ]}
+  ]},
+
+  {id:11, title:"Робототехникадағы жобалық оқыту әдістемесі", topics:["Project-based learning","Командалық жұмыс"],
+   content:`<div class="lsec"><h2 class="lsec-title">PBL дегеніміз не?</h2>
+<p class="ltext">Project-based Learning — оқушылар нақты мәселелерді шешетін жобалар жасау арқылы білім алатын оқыту тәсілі. PBL-де оқушы — белсенді зерттеуші, мұғалім — жетекші.</p>
+<table class="ltable"><tr><th>Кезең</th><th>Іс-әрекет</th><th>Уақыт</th></tr>
+<tr><td>Мәселе анықтау</td><td>Нақты мәселені зерттеу</td><td>1-2 апта</td></tr>
+<tr><td>Прототип</td><td>Алғашқы нұсқаны жасау</td><td>2-3 апта</td></tr>
+<tr><td>Тестілеу</td><td>Жұмыс жасайды ма?</td><td>1 апта</td></tr>
+<tr><td>Презентация</td><td>Нәтижені ұсыну</td><td>1 апта</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Design Thinking</h2>
+<p class="ltext">Empathize → Define → Ideate → Prototype → Test — Стэнфорд d.school процесі.</p></div>
+<div class="lsec"><h2 class="lsec-title">Командалық рольдер</h2>
+<ul class="llist"><li><strong>PM</strong> — жоспарды басқарады</li><li><strong>Механик</strong> — физикалық бөлікті жасайды</li><li><strong>Программист</strong> — кодты жазады</li><li><strong>Тестер</strong> — баг тауып жетілдіреді</li><li><strong>Презентатор</strong> — жобаны ұсынады</li></ul></div>`,
+   seminars:[
+    {id:"11a",title:"Жобалық жұмыс тақырыбын таңдау",goal:"PBL негізінде жоба идеясын жасау",
+     tasks:[
+      {name:"HMW сұрақ",desc:"3 мәселе → HMW сұраққа айналдырыңыз.",scenario:"Командамен 3 ай бойы жоба жасайсыздар. Мектеп немесе ауданыңыздағы нақты мәселені шешетін робот керек.",q:"а) 3 мәселені анықтаңыз; б) HMW форматта жазыңыз (Мысал: 'Коридорда лас' → 'How might we автоматты тазарту?'); в) 1 тақырып таңдап, себебін дәлелдеңіз."},
+      {name:"12 апталық жоспар",desc:"Жобаның алғашқы жоспарын жасаңыз.",scenario:"5 адам, 3 ай уақыт. Жоба: «Мектеп коридорын тазалайтын робот».",q:"а) 5 рольді бөліңіз; б) 12 апталық жоспар (Gantt Chart); в) 3+ тәуекел мен шешімдерін жазыңыз."}
+     ],
+     quiz:[
+      {q:"PBL-де мұғалімнің рөлі?",opts:["Барлығын айтады","Facilitator","Бақылаушы","Бағалаушы"],a:1},
+      {q:"Design Thinking 1-кезеңі?",opts:["Prototype","Define","Empathize","Ideate"],a:2},
+      {q:"Тиімді команда неше адам?",opts:["1-2","4-5","8-10","15+"],a:1},
+      {q:"HMW аббревиатурасы?",opts:["How Many Ways","How Might We","How Much Wasted","High Medium Work"],a:1},
+      {q:"Итерация нені білдіреді?",opts:["Бастау","Аяқтау","Жетілдіру","Команда бөлу"],a:2},
+      {q:"Gantt Chart не үшін?",opts:["Бюджет","Уақыт кестесі","Схема","Код"],a:1},
+      {q:"PBL-дің «Public Product»?",opts:["Сатқан","Нақты пайдаланушыға нәтиже","Мектеп дүкені","Жарнама"],a:1}
+     ]},
+    {id:"11b",title:"Робот жобасын жоспарлау",goal:"Нақты жоба үшін техникалық жоспар жасау",
+     tasks:[
+      {name:"Техникалық ТЗ",desc:"Жобаның техникалық тапсырмасын жазыңыз.",scenario:"Инвестор жобаны қарастырмақшы. Technical Specification ұсыну керек.",q:"ТЗ мыналарды қамтысын: а) Атауы мен мақсаты; б) 5+ функционалды талап; в) Техникалық талаптар; г) Шектеулер; д) Қабылдау критерийі."},
+      {name:"Бюджет есебі",desc:"Жобаның толық бюджетін жасаңыз.",scenario:"Командаңызға 30,000 теңге. AliExpress-тен нақты бағалармен жазыңыз.",q:"Кесте: а) Компонент атауы; б) Саны; в) Бірлік бағасы; г) Жалпы; д) Жалпы ≤30,000. Резерв 10%."}
+     ],
+     quiz:[
+      {q:"ТЗ не үшін?",opts:["Тек мұғалім","Барлық талаптарды жазу","Код жазу","Таныстыру"],a:1},
+      {q:"Бюджет резерві не үшін?",opts:["Артық шығын","Болжанбаған шығындар","Жалақы","Болашақ"],a:1},
+      {q:"Функционалды талап мысалы?",opts:["Металдан жасалуы","Кедергіні 15см анықтау","Ережелер","Команда"],a:1},
+      {q:"Прототип нені білдіреді?",opts:["Соңғы нұсқа","Алғашқы жұмыс нұсқасы","Тест","Документация"],a:1},
+      {q:"«Scope creep»?",opts:["Жоба кеңейіп кетуі","Бюджет асуы","Команда шығуы","Код қателігі"],a:0},
+      {q:"Acceptance criteria?",opts:["Бастау шарты","Аяқтауды растайтын шарт","Команда шарты","Бюджет"],a:1},
+      {q:"Жобаны бастамас бұрын ең маңызды?",opts:["Компонент сатып алу","Код жазу","Мәселені анықтау","Таныстыру"],a:2}
+     ]}
+  ]},
+
+  {id:12, title:"Робототехникада бағалау жүйесі", topics:["ҚБ және ЖБ","Критериалды бағалау"],
+   content:`<div class="lsec"><h2 class="lsec-title">Бағалаудың түрлері</h2>
+<table class="ltable"><tr><th>Тип</th><th>Қашан?</th><th>Мақсат</th><th>Баға?</th></tr>
+<tr><td>Diagnostics</td><td>Бастапқы</td><td>Деңгейді анықтау</td><td>Жоқ</td></tr>
+<tr><td>Formative (ҚБ)</td><td>Процесте</td><td>Прогресті бақылау</td><td>Жоқ</td></tr>
+<tr><td>Summative (ЖБ)</td><td>Тоқсан соңы</td><td>Нәтижені бағалау</td><td>Бар</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Rubric мысалы</h2>
+<table class="ltable"><tr><th>Критерий</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+<tr><td>Функционалдылық</td><td>Барлығы жұмыс</td><td>80%+</td><td>50%+</td><td>Аз</td></tr>
+<tr><td>Код сапасы</td><td>Таза, коментарий</td><td>Жұмыс жасайды</td><td>Аздаған қате</td><td>Жұмыс жасамайды</td></tr>
+<tr><td>Презентация</td><td>Нақты, сенімді</td><td>Жақсы</td><td>Орташа</td><td>Нашар</td></tr></table></div>`,
+   seminars:[
+    {id:"12a",title:"Бағалау критерийін құрастыру",goal:"Роботика жобасына rubric жасау",
+     tasks:[
+      {name:"Rubric жасау",desc:"5 критерий бойынша rubric жасаңыз.",scenario:"9-сынып роботика мұғаліміссіз. 3 айлық жоба аяқталды. Объективті бағалау үшін rubric керек.",q:"5 критерий: а) Техникалық; б) Код сапасы; в) Дизайн; г) Презентация; д) Команда — 4 деңгейлі rubric. Балл есебі."},
+      {name:"Кері байланыс",desc:"Конструктивті feedback беруін жаттықтырыңыз.",scenario:"Оқушы жобасы: жұмыс жасайды, бірақ коментарий жоқ, презентация толық емес.",q:"«Сэндвич» модель: а) Оң жақ; б) Жетілдіру (нақты мысалмен); в) Жалпы мадақтау. 200+ сөз."}
+     ],
+     quiz:[
+      {q:"ҚБ мен ЖБ айырмашылығы?",opts:["ҚБ баға қояды","ЖБ процесті","ҚБ процесті, ЖБ нәтижені","Айырма жоқ"],a:2},
+      {q:"Exit ticket нені анықтайды?",opts:["Болашақ сабақ","Сабақтан түсінгені","Үй тапсырмасы","Баға"],a:1},
+      {q:"Rubric артықшылығы?",opts:["Тез бағалауға","Объективтілік пен ашықтық","Уақыт үнемдеу","Жеңіл жасауға"],a:1},
+      {q:"Peer review нені дамытады?",opts:["Жад","Сын тұрғысынан ойлау","Жылдамдық","Математика"],a:1},
+      {q:"Portfolio не?",opts:["Фото жинақ","Жұмыстар жиынтығы","Тест","Бағалау кестесі"],a:1},
+      {q:"Self-assessment мақсаты?",opts:["Мұғалімді алмастыру","Рефлексия мен жетілдіру","Тез бітіру","Топ бағалауы"],a:1},
+      {q:"ЖБ мысалы?",opts:["Exit ticket","Think-Pair-Share","Тоқсан соңы бақылау","Portfolio"],a:2}
+     ]},
+    {id:"12b",title:"ҚБ тапсырмаларын жасау",goal:"Формативті бағалау тапсырмаларын әзірлеу",
+     tasks:[
+      {name:"ҚБ жиынтығы",desc:"5 ҚБ тапсырмасын жасаңыз.",scenario:"Апта сайын робот сабағында оқушылардың прогресін бақылайсыз. 5 тиімді ҚБ тапсырмасы керек.",q:"Мыналарды жасаңыз: а) Exit ticket (3 сұрақ); б) Think-Pair-Share тапсырмасы; в) Peer review пішін; г) Self-assessment чеклист; д) Portfolio тапсырмасы."},
+      {name:"Критерий жасау",desc:"Arduino тапсырмасы үшін бағалау критерийін жасаңыз.",scenario:"Оқушылар DHT11 + LCD термометр жасады. Оны бағалауыңыз керек.",q:"4 критерий бойынша (функционалдылық, код, дизайн, баяндама) нақты дескрипторлар жазыңыз. Пайыздық үлесін белгілеңіз."}
+     ],
+     quiz:[
+      {q:"Think-Pair-Share нені дамытады?",opts:["Жеке оқу","Талқылау мен коммуникация","Жазу","Есептеу"],a:1},
+      {q:"ҚБ берген кері байланыс?",opts:["Тек баға","Нақты жетілдіру кеңестері","Тек мақтау","Жазалау"],a:1},
+      {q:"Дескриптор нені сипаттайды?",opts:["Мұғалімнің жоспары","Критерийдің нақты деңгейлері","Тест сұрақтары","Оқулық бөлімдері"],a:1},
+      {q:"Формативті бағалау жиілігі?",opts:["Тек тоқсанда","Тек жылда","Оқу процесінде жүйелі","Тек сынақта"],a:2},
+      {q:"ЖБ-де оқушы бағасы кімге берілмейді?",opts:["Мұғалім","Оқушының өзі","Ата-ана","Мектеп"],a:1},
+      {q:"Нақты бағалаудың негізгі шарты?",opts:["Жылдамдық","Ашықтық пен нақты критерий","Қымбаттылық","Мұғалімнің пікірі"],a:1},
+      {q:"Portfolio-ды кім толтырады?",opts:["Тек мұғалім","Оқушының өзі","Директор","Ата-ана"],a:1}
+     ]}
+  ]},
+
+  {id:13, title:"Робототехникадағы қауіпсіздік техникасы", topics:["Электр қауіпсіздігі","Практикалық ережелер"],
+   content:`<div class="lsec"><h2 class="lsec-title">Электр қауіпсіздігі</h2>
+<p class="ltext">Робот лабораториясы — электр жабдықтармен жұмыс жасайтын орта. Қауіпсіздік ережелерін сақтамау өміріңізге қауіп төндіруі мүмкін.</p>
+<div class="callout amber"><div class="c-title">⚠️ Ең маңызды ережелер</div><div class="c-text">1) Ешқашан 220В желіге тікелей қосылмаңыз; 2) Суланған қолмен жұмыс жасамаңыз; 3) Жабдықты қоспас бұрын мұғалімге көрсетіңіз; 4) Схема дұрыс болмаса — токты өшіріңіз; 5) Жалған датчик сигналдарын елемеңіз.</div></div></div>
+<div class="lsec"><h2 class="lsec-title">Arduino қауіпсіздігі</h2>
+<ul class="llist"><li>Arduino-ға рұқсат етілген максимал кернеу: 5В (I/O пиндерге)</li><li>USB арқылы қоректендіру кезінде сыртқы қуат ажыратыңыз</li><li>Полярлықты ауыстырмаңыз — конденсатор жарылуы мүмкін</li><li>Қысқа тізбек (short circuit) дереу Arduino-ны бұзады</li></ul></div>
+<div class="lsec"><h2 class="lsec-title">Өрт қауіпсіздігі</h2>
+<table class="ltable"><tr><th>Қауіп</th><th>Алдын алу</th></tr>
+<tr><td>LiPo батарея жарылуы</td><td>Зарядтаған кезде қасынан кетпеңіз</td></tr>
+<tr><td>Компонент қызуы</td><td>Температура датчигін орнатыңыз</td></tr>
+<tr><td>Байланыс үзілуі</td><td>Дұрыс дәнекерлеңіз</td></tr></table></div>`,
+   seminars:[
+    {id:"13a",title:"Қауіпсіздік ережелері постері",goal:"Робот лабораториясы үшін қауіпсіздік постерін дайындау",
+     tasks:[
+      {name:"Постер жобасы",desc:"Лаборатория қауіпсіздігі постерін жасаңыз.",scenario:"Жаңа робот лабораториясы ашылды. Кіреберісіне қауіпсіздік постері ілу керек. Оқушыларды тартымды, нақты ақпаратпен хабардар ету мақсатыңыз.",q:"10 қауіпсіздік ережесін жазыңыз. Әр ереженің: а) Не жасамау керек; б) Не жасау керек; в) Неліктен."},
+      {name:"Апат сценарийі",desc:"Лабораторияда апат болды — іс-қимыл жоспарын жасаңыз.",scenario:"Сабақ барысында бір оқушының Arduino-сынан түтін шықты. Оқушылар үрейленіп жатыр.",q:"Мынадай дағдарыс жоспарын жасаңыз: а) Дереу іс-қимыл (алғашқы 30 сек); б) Лабораторияны эвакуациялау; в) Мұғалімнің іс-қимылы; г) Болашақта алдын алу шаралары."}
+     ],
+     quiz:[
+      {q:"Arduino I/O пиндерінің максимал кернеуі?",opts:["3.3В","5В","9В","12В"],a:1},
+      {q:"LiPo батарея зарядтаған кезде?",opts:["Бос қалдыруға болады","Қасынан кетпеңіз","Суға салыңыз","Мұздатқышта"],a:1},
+      {q:"Суланған қолмен жұмыс жасасаңыз?",opts:["Нормально","Электр соғу қаупі","Жабдық бұзылады","Ештеңе болмайды"],a:1},
+      {q:"Полярлықты ауыстырсаңыз?",opts:["Ештеңе болмайды","Конденсатор жарылуы мүмкін","Жылдам жұмыс жасайды","Сигнал күшейеді"],a:1},
+      {q:"Схема дұрыс емес деп сезіну кезінде?",opts:["Жалғастыру","Токты өшіру","Мұғалімге хабарлау — дұрыс жауап екеуі де","Айырымаған"],a:2},
+      {q:"Қысқа тізбек (short circuit) нені тудырады?",opts:["Жарқыраған LED","Arduino бұзылуы","Мотор жылдамдайды","Ештеңе"],a:1},
+      {q:"ESD (электростатикалық разряд) зияны?",opts:["Компонент бұзылуы","Жарылыс","Дыбыс","Жарық"],a:0}
+     ]},
+    {id:"13b",title:"Практикалық қауіпсіздік тесті",goal:"Практикалық қауіпсіздік ережелерін жаттықтыру",
+     tasks:[
+      {name:"Қауіп-қатерді анықтау",desc:"Схемадағы 5 қателікті табыңыз.",scenario:"Жаңа оқушы Arduino жобасын жасады. Схемада 5 қауіпті қателік бар: LED резисторсыз, мотор тікелей пинде, LiPo полярлық кері, 12В пинге берілген, GND жалғанбаған.",q:"5 қателіктің: а) Атауы; б) Неліктен қауіпті?; в) Дұрыс шешімі — жазыңыз."},
+      {name:"Қауіпсіздік нұсқаулығы",desc:"Роботика сабағына арналған қауіпсіздік нұсқаулығын жасаңыз.",scenario:"Сіз мұғалімсіз. Алғаш рет роботика сабағы өткізесіз. 8-сынып. Оқушыларға 10 минуттық қауіпсіздік нұсқаулығы беру керек.",q:"Нұсқаулық жоспары: а) Кіріспе сөз (1 мин); б) Электр қаупі (3 мин); в) Жұмыс орны тәртібі (2 мин); г) Апат жағдайы (2 мин); д) Сұрақ-жауап (2 мин). Негізгі тезистер."}
+     ],
+     quiz:[
+      {q:"LED резисторсыз қоссаңыз?",opts:["Жақсы жанады","LED немесе Arduino бұзылады","Ештеңе","Жарқырайды"],a:1},
+      {q:"Дұрыс жұмыс реті?",opts:["Код→схема→тест","Схема→мұғалімге көрсет→код→тест","Сатып ал→қос→іске қос","Барлығы бірдей"],a:1},
+      {q:"Мотор тікелей пинге қоссаңыз?",opts:["Тез жүреді","Arduino пині күйеді","Дыбыс шығарады","Ештеңе"],a:1},
+      {q:"9В батарея мен Arduino GND-VIN дұрыс қосылу?",opts:["9В → 5В пин","9В → GND/VIN","9В → 3.3В пин","9В → A0"],a:1},
+      {q:"Компонент ысып кетсе бірінші іс-қимыл?",opts:["Суымен суыту","Токты өшіру","Желдету","Жалғастыру"],a:1},
+      {q:"Дәнекерлеу кезінде ең маңызды қорғаныс?",opts:["Қолғап","Көзайнек","Маска","Жейде"],a:1},
+      {q:"Arduino программалаған кезде сыртқы қуат?",opts:["Қосулы тұрсын","Ажырату керек","Маңызды емес","Батарея ғана"],a:1}
+     ]}
+  ]},
+
+  {id:14, title:"Робототехника және жасанды интеллект элементтері", topics:["Ақылды роботтар","Автономды жүйелер"],
+   content:`<div class="lsec"><h2 class="lsec-title">Жасанды Интеллект дегеніміз не?</h2>
+<p class="ltext">Жасанды интеллект (AI) — компьютерлер мен роботтардың адам интеллектін имитациялай алуы: оқыту, шешім қабылдау, тіл түсіну, бейне тану.</p>
+<div class="kgrid">
+<div class="kcard"><div class="kt">🤖 Machine Learning</div><div class="kd">Деректерден үйрену алгоритмдері</div></div>
+<div class="kcard"><div class="kt">👁️ Computer Vision</div><div class="kd">Бейнені талдап нысан тану</div></div>
+<div class="kcard"><div class="kt">🗣️ NLP</div><div class="kd">Табиғи тілді өңдеу</div></div>
+<div class="kcard"><div class="kt">🧭 Navigation</div><div class="kd">Автономды жол жүру</div></div></div></div>
+<div class="lsec"><h2 class="lsec-title">AI + Роботтар</h2>
+<table class="ltable"><tr><th>Сала</th><th>AI + Робот</th><th>Мысал</th></tr>
+<tr><td>Медицина</td><td>Диагностика, операция</td><td>Da Vinci + AI</td></tr>
+<tr><td>Өнеркәсіп</td><td>Сапа бақылауы</td><td>Tesla зауыт</td></tr>
+<tr><td>Көлік</td><td>Өздігінен жүру</td><td>Tesla Autopilot</td></tr>
+<tr><td>Білім</td><td>Жеке оқыту</td><td>Khan Academy AI</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Arduino + AI (қарапайым деңгей)</h2>
+<p class="ltext">Arduino-да TinyML (Edge Impulse) арқылы қарапайым AI жасауға болады. Мысалы: Дыбыс тану (жарық қосу командасы), қимыл тану (MPU-6050 арқылы), бет анықтау (Raspberry Pi + OpenCV).</p></div>`,
+   seminars:[
+    {id:"14a",title:"Автономды робот үлгісі",goal:"Автономды роботтың жұмыс принциптерін зерттеу",
+     tasks:[
+      {name:"Автономды жол жүру",desc:"Автономды роботтың шешім қабылдау жүйесін сипаттаңыз.",scenario:"Tesla Autopilot жүйесін зерттейсіз. Ол жолды, белгілерді, машиналарды, жаяу жүргіншілерді автоматты анықтайды.",q:"а) Қандай датчиктер пайдаланады? б) Камера + Lidar + Radar — олардың рөлі? в) Шешім қабылдау алгоритмі қалай жұмыс жасайды? г) Адам жүргізушімен салыстырыңыз."},
+      {name:"Этика мен қауіпсіздік",desc:"AI роботтарының этикалық мәселелерін талдаңыз.",scenario:"Өздігінен жүретін автомобиль апатқа кірді. Кімнің жазасы? Робот, иесі, зауыт?",q:"а) 3 нақты этикалық дилемма анықтаңыз; б) Trolley problem — роботқа қандай шешім беру керек?; в) Заңды жауапкершілікті қалай бөлу керек?"}
+     ],
+     quiz:[
+      {q:"Tesla Autopilot алғашқы деңгейі?",opts:["SAE Level 1","SAE Level 2","SAE Level 3","SAE Level 5"],a:1},
+      {q:"Lidar нені өлшейді?",opts:["Температура","Лазер арқылы 3D қашықтық","Жарық","Дыбыс"],a:1},
+      {q:"TinyML не?",opts:["Кішкентай ML","Микроконтроллерде ML","Тек Python ML","Cloud ML"],a:1},
+      {q:"Computer Vision негізі?",opts:["Дыбыс","Пикселдерден нысан тану","Температура","Магнит"],a:1},
+      {q:"NLP не?",opts:["Natural Language Processing","Network Layer Protocol","Numeric Logic Programming","Node Link Platform"],a:0},
+      {q:"Edge AI артықшылығы?",opts:["Бұлут серверіне тәуелді","Жергілікті, жылдам, privacy","Қымбат","Баяу"],a:1},
+      {q:"OpenCV не үшін?",opts:["Дыбыс тану","Компьютерлік көру кітапханасы","3D модель","Жел өлшеу"],a:1}
+     ]},
+    {id:"14b",title:"Роботқа AI элементін енгізу",goal:"Arduino/Raspberry Pi-ге қарапайым AI функция қосу",
+     tasks:[
+      {name:"Дыбыс тану жобасы",desc:"Arduino-да қарапайым дыбыс тану жобасын жоспарлаңыз.",scenario:"Жарықты «Қос!» деп айтсаңыз — жанады, «Өш!» десеңіз — сөнеді. Arduino + микрофон модулі.",q:"а) Қандай компонент керек? б) Дыбыс амплитудасы арқылы команда ажырату алгоритмі; в) Edge Impulse-ті қалай пайдалануға болады?"},
+      {name:"Raspberry Pi + Camera",desc:"Raspberry Pi арқылы бет анықтау жүйесін жобалаңыз.",scenario:"Мектеп кіреберісінде бет анықтау арқылы автоматты есік ашу жүйесі керек.",q:"а) Компоненттер: Raspberry Pi + Camera + ? б) OpenCV — face detection қалай жұмыс жасайды? в) Приватность мәселесі — этикалық жақтары қандай?"}
+     ],
+     quiz:[
+      {q:"Raspberry Pi + OpenCV не жасауға болады?",opts:["Дыбыс тану","Бет анықтау","Температура","3D басып шығару"],a:1},
+      {q:"Edge Impulse не?",opts:["Физикалық платформа","TinyML жасау платформасы","Мотор драйвері","Датчик"],a:1},
+      {q:"Микрофон модулі нені береді?",opts:["Дыбыс деңгейі (аналог/цифр)","Температура","Жарық","Қашықтық"],a:0},
+      {q:"AI-ды роботқа қосудың ең қарапайым жолы?",opts:["Нейрон желі жасау","Дайын кітапхана пайдалану","Серверге жіберу","Жаңа микрочип алу"],a:1},
+      {q:"Face detection — Face recognition айырмашылығы?",opts:["Ешбір айырма","Detection анықтайды, Recognition кімін анықтайды","Detection жылдам","Recognition арзан"],a:1},
+      {q:"TensorFlow Lite не үшін?",opts:["Веб сайт","Мобильді/кіріктірілген AI","Cloud AI","Ойын"],a:1},
+      {q:"GDPR AI-ға қандай шектеу?",opts:["Деректерді жою","Адамдардың деректерін қорғау","Жылдамдату","Бюджет"],a:1}
+     ]}
+  ]},
+
+  {id:15, title:"Қорытынды дәріс: білім беру робototехникасының болашағы", topics:["Мамандықтар","Инновациялық бағыттар"],
+   content:`<div class="lsec"><h2 class="lsec-title">Болашақтың мамандықтары</h2>
+<table class="ltable"><tr><th>Мамандық</th><th>Жалақы</th><th>Оқу орны</th></tr>
+<tr><td>Робот инженері</td><td>$70,000-120,000/жыл</td><td>AITU, ҚазҰТУ</td></tr>
+<tr><td>AI инженері</td><td>$90,000-150,000/жыл</td><td>НУ, AITU</td></tr>
+<tr><td>Embedded Systems</td><td>$75,000-130,000/жыл</td><td>ҚазҰТУ</td></tr>
+<tr><td>STEM педагог</td><td>$35,000-60,000/жыл</td><td>ҚазҰПУ</td></tr></table></div>
+<div class="lsec"><h2 class="lsec-title">Инновациялық бағыттар</h2>
+<div class="kgrid">
+<div class="kcard"><div class="kt">🧬 Bio-Robotics</div><div class="kd">Биологиялық материалдар мен роботтардың синтезі</div></div>
+<div class="kcard"><div class="kt">🌌 Space Robotics</div><div class="kd">Ғарышты зерттейтін автономды роботтар</div></div>
+<div class="kcard"><div class="kt">🔬 Nano-robots</div><div class="kd">Молекулалық деңгейде жұмыс жасайтын роботтар</div></div>
+<div class="kcard"><div class="kt">🌿 Agri-robots</div><div class="kd">Ауыл шаруашылығын автоматтандыру</div></div></div></div>
+<div class="lsec"><h2 class="lsec-title">Қазақстандағы мүмкіндіктер</h2>
+<ul class="llist"><li>AITU — Astana IT University робототехника мамандығы</li><li>Назарбаев Университеті — Engineering мамандықтары</li><li>ҚазҰТУ — Мехатроника және робototехника</li><li>ҚазҰПУ — Информатика мен робototехника педагогикасы</li><li>«Болашақ» бағдарламасы — шетелде оқу мүмкіндігі</li></ul>
+<div class="callout green"><div class="c-title">🎓 Сізге арналған кеңес</div><div class="c-text">Бүгін Arduino-дан бастаңыз. Кішкентай жобалар жасаңыз. WRO жарысына қатысыңыз. GitHub-та жобаларыңызды сақтаңыз. Болашақтың роботшысы — сіз!</div></div></div>`,
+   seminars:[
+    {id:"15a",title:"Қорытынды жоба қорғау",goal:"Семестрлік жобаны таныстыру",
+     tasks:[
+      {name:"Жоба қорғауы",desc:"Семестрлік жобаңызды таныстырыңыз.",scenario:"Семестр аяқталды. Барлық команда жобасын 10 минутта таныстырады. Бағалау комиссиясы: мұғалім, 2 оқушы.",q:"а) Проблема мен шешімін (2 мин); б) Техникалық сипаттама (3 мин); в) Демонстрация (3 мин); г) Сабақ алған тұжырымдар (2 мин). Нақты слайд жоспарын жасаңыз."},
+      {name:"Болашақ жоспары",desc:"Жеке оқу жолхатыңызды жасаңыз.",scenario:"Курс аяқталды. Енді не оқисыз, қай мамандықты таңдайсыз, 5 жылдан кейін қайда болғыңыз келеді?",q:"а) Күшті жақтарыңыз; б) Жетілдіру керек жақтар; в) 6 айлық оқу жоспары; г) 5 жылдық мансап мақсаты."}
+     ],
+     quiz:[
+      {q:"WRO-да Қазақстан команда неше елмен бәсекелеседі?",opts:["10","35","75","150"],a:2},
+      {q:"GitHub не үшін?",opts:["Ойын","Код сақтау, бөлісу","Сурет","Музыка"],a:1},
+      {q:"AITU қай қалада орналасқан?",opts:["Алматы","Шымкент","Астана","Атырау"],a:2},
+      {q:"«Болашақ» бағдарламасы не?",opts:["Жаттығу","Шетелде оқу стипендиясы","Жұмыс","Жарыс"],a:1},
+      {q:"Bio-robotics нені зерттейді?",opts:["Биологиялық материал + робот синтезі","Тек биология","Тек робот","Дін"],a:0},
+      {q:"Nano-robots қандай деңгейде жұмыс жасайды?",opts:["Мм","Мкм","Молекулалық","Метр"],a:2},
+      {q:"STEM педагогының рөлі?",opts:["Тек математика","Ғылым, технология, инженерия, математика үйрету","Тек робот","Тек код"],a:1}
+     ]},
+    {id:"15b",title:"Рефлексия және пәнді бағалау",goal:"Курс нәтижелерін бағалап, жеке прогресті анықтау",
+     tasks:[
+      {name:"Курс рефлексиясы",desc:"Толық курс бойынша рефлексия жазыңыз.",scenario:"15 дәрісті, 30 семинарды аяқтадыңыз. Не үйрендіңіз? Нені қиын деп тапты? Не ұнады?",q:"а) Ең маңызды 5 үйренген нәрсе; б) Ең қиын тақырып — неліктен?; в) Курсты жақсарту үшін 3 ұсыныс; г) Осы курстан кейін не жасамақсыз?"},
+      {name:"Курсты бағалау",desc:"Курсты NPS (Net Promoter Score) арқылы бағалаңыз.",scenario:"Мұғалім курсты жетілдіргісі келеді. Сіздің пікіріңіз маңызды.",q:"а) 1-10 баллмен курсты бағалаңыз; б) Бағаңыздың себебін түсіндіріңіз; в) Достарыңызға ұсынасыз ба? Неліктен?"}
+     ],
+     quiz:[
+      {q:"NPS нені өлшейді?",opts:["Уақыт","Пайдаланушы лоялдылығы","Температура","Жылдамдық"],a:1},
+      {q:"Рефлексия не үшін?",opts:["Уақытты өлтіру","Өз оқуыңызды бағалау мен жетілдіру","Тест","Баға"],a:1},
+      {q:"Growth mindset нені білдіреді?",opts:["Дарын тұрақты","Күш-жігермен өсуге болады","Ештеңе өзгермейді","Тек гениуске болады"],a:1},
+      {q:"Portfolio оқушыға нені береді?",opts:["Жылдам баға","Прогресті бейнелеу","Тест нәтижесі","Диплом"],a:1},
+      {q:"WRO-ға дайындалу үшін ең тиімді?",opts:["Тек теория оқу","Нақты жобалар жасау","Тек тест шешу","Видео тамашалау"],a:1},
+      {q:"«Болашақта роботтар адамды алмастырады» дегенге қатынасыңыз?",opts:["Иә, толық","Жоқ, ешқашан","Кейбір жұмыста — иә, жаңалары пайда болады","Маңызды емес"],a:2},
+      {q:"Курс аяқталғаннан кейін ең маңызды қадам?",opts:["Ұмыту","Жоба жасап, практикаға ену","Тек теорияны оқу","Демалу"],a:1}
+     ]}
+  ]}
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let users = JSON.parse(localStorage.getItem('re_users')||'[]');
+let progress = JSON.parse(localStorage.getItem('re_progress')||'{}');
+let quizAnswers = {};
+let currentView = {type:'overview'};
+
+// ============================================================
+// AUTH
+// ============================================================
+function openModal(id){document.getElementById('ov-'+id).classList.add('open')}
+function closeModal(id){document.getElementById('ov-'+id).classList.remove('open')}
+function switchModal(from,to){closeModal(from);openModal(to)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function doReg(){
+  const name=document.getElementById('r-name').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const pass=document.getElementById('r-pass').value;
+  if(!name||!email||!pass){showToast('Барлық өрісті толтырыңыз');return}
+  if(users.find(u=>u.email===email)){showToast('Бұл email тіркелген');return}
+  const user={name,email,pass,id:Date.now()};
+  users.push(user);
+  localStorage.setItem('re_users',JSON.stringify(users));
+  loginUser(user);
+  closeModal('reg');
+}
+
+function doLogin(){
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  const user=users.find(u=>u.email===email&&u.pass===pass);
+  if(!user){showToast('Email немесе пароль қате');return}
+  loginUser(user);
+  closeModal('login');
+}
+
+function loginUser(user){
+  currentUser=user;
+  if(!progress[user.id])progress[user.id]={};
+  document.getElementById('d-av').textContent=user.name.charAt(0).toUpperCase();
+  document.getElementById('d-name').textContent=user.name;
+  document.getElementById('ai-fab').style.display='block';
+  showPage('pg-dash');
+  buildSidebar();
+  showOverview();
+  // Show personalized welcome
+  setTimeout(()=>{
+    showCongrats('🎉', `Сәлем, ${user.name}!`, `RoboEdu платформасына қош келдіңіз! Бүгін жаңа білім ашайық. Курсыңызда 15 дәріс пен 30 семинар сізді күтеді. Сәттілік! 🚀`);
+  }, 400);
+}
+
+function doLogout(){
+  currentUser=null;
+  document.getElementById('ai-fab').style.display='none';
+  showPage('pg-landing');
+}
+
+// ============================================================
+// PROGRESS
+// ============================================================
+function saveProgress(){localStorage.setItem('re_progress',JSON.stringify(progress))}
+function isDone(key){return !!(currentUser&&progress[currentUser.id]&&progress[currentUser.id][key])}
+function markDone(key){if(currentUser){if(!progress[currentUser.id])progress[currentUser.id]={};progress[currentUser.id][key]=true;saveProgress();}}
+function getDoneCount(){
+  if(!currentUser||!progress[currentUser.id])return{lec:0,sem:0};
+  const p=progress[currentUser.id];
+  const lec=LECTURES.filter(l=>isDone('lec_'+l.id)).length;
+  const sem=LECTURES.reduce((a,l)=>a+l.seminars.filter(s=>isDone('sem_'+s.id)).length,0);
+  return{lec,sem};
+}
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function buildSidebar(){
+  const sb=document.getElementById('sidebar');
+  let html=`<div class="sb-label">Шолу</div>
+  <div class="sb-item ${currentView.type==='overview'?'active':''}" onclick="showOverview()">
+    <div class="sb-num">🏠</div><div class="sb-text">Басты бет</div>
+  </div>
+  <div class="sb-label">Дәрістер</div>`;
+  LECTURES.forEach(l=>{
+    const done=isDone('lec_'+l.id);
+    html+=`<div class="sb-item ${currentView.type==='lecture'&&currentView.id===l.id?'active':''}" onclick="showLecture(${l.id})">
+      <div class="sb-num">${l.id}</div>
+      <div class="sb-text">${l.title.substring(0,40)}...</div>
+      ${done?'<span class="sb-done">✓</span>':''}
+    </div>`;
+  });
+  sb.innerHTML=html;
+}
+
+// ============================================================
+// OVERVIEW
+// ============================================================
+function showOverview(){
+  currentView={type:'overview'};
+  buildSidebar();
+  const d=getDoneCount();
+  const pct=Math.round((d.lec*2+d.sem)/(15*2+30)*100);
+  let html=`<div class="c-inner">
+  <div class="welcome-card">
+    <div><div class="wc-h2">Қош келдіңіз, ${currentUser.name}! 👋</div>
+    <div class="wc-p">Білім беру Робототехникасы және Мехатроника курсына. 15 дәріс мен 30 семинар сізді күтеді!</div></div>
+    <div class="prog-box"><span class="prog-n">${pct}%</span><span class="prog-l">Прогресс</span></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-c"><div class="stat-ic">📖</div><span class="stat-n">${d.lec}/15</span><div class="stat-l">Дәріс аяқталды</div></div>
+    <div class="stat-c"><div class="stat-ic">🧪</div><span class="stat-n">${d.sem}/30</span><div class="stat-l">Семинар аяқталды</div></div>
+    <div class="stat-c"><div class="stat-ic">⭐</div><span class="stat-n">${d.lec+d.sem}</span><div class="stat-l">Жалпы аяқталған</div></div>
+  </div>
+  <div class="section-title">📚 Барлық дәрістер</div>`;
+  LECTURES.forEach(l=>{
+    const done=isDone('lec_'+l.id);
+    html+=`<div class="module-card" onclick="showLecture(${l.id})">
+      <div class="mc-num">${l.id.toString().padStart(2,'0')}</div>
+      <div class="mc-info">
+        <div class="mc-title">${l.title}</div>
+        <div class="mc-meta"><span>📝 ${l.topics.join(' • ')}</span><span>🧪 2 семинар</span></div>
+      </div>
+      <span class="mc-status ${done?'s-done':'s-open'}">${done?'✓ Аяқталды':'Ашық'}</span>
+      <button class="btn-open">${done?'Қайтару':'Бастау →'}</button>
+    </div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('content').innerHTML=html;
+}
+
+// ============================================================
+// LECTURE PAGE
+// ============================================================
+function showLecture(id){
+  const l=LECTURES.find(x=>x.id===id);
+  if(!l)return;
+  currentView={type:'lecture',id};
+  buildSidebar();
+  const done=isDone('lec_'+id);
+  let sem1=buildSeminar(l.seminars[0]);
+  let sem2=buildSeminar(l.seminars[1]);
+  const html=`
+  <div class="lec-header">
+    <div class="lec-bc" onclick="showOverview()">← Барлық дәрістер</div>
+    <div class="lec-num">Дәріс ${id}/15</div>
+    <div class="lec-title">${l.title}</div>
+    <div class="lec-chips"><span class="lec-chip">📝 ${l.topics[0]||''}</span>${l.topics[1]?`<span class="lec-chip">• ${l.topics[1]}</span>`:''}</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'t-lec')">📖 Дәріс</button>
+    <button class="tab" onclick="switchTab(this,'t-s1')">🧪 ${l.seminars[0].title}</button>
+    <button class="tab" onclick="switchTab(this,'t-s2')">🧪 ${l.seminars[1].title}</button>
+  </div>
+  <div id="t-lec" class="tab-panel active">
+    ${l.content}
+    <div style="margin-top:28px">
+      <button class="btn-open" style="padding:13px 32px;font-size:.9rem" onclick="completeLec(${id})">
+        ${done?'✓ Аяқталды':'Дәрісті аяқтау →'}
+      </button>
+    </div>
+  </div>
+  <div id="t-s1" class="tab-panel">${sem1}</div>
+  <div id="t-s2" class="tab-panel">${sem2}</div>`;
+  document.getElementById('content').innerHTML=html;
+  document.getElementById('content').scrollTop=0;
+}
+
+function switchTab(btn,panelId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+function completeLec(id){
+  markDone('lec_'+id);
+  buildSidebar();
+  showCongrats('🎓','Дәріс аяқталды!','Керемет! '+id+'-дәрісті сәтті аяқтадыңыз. Семинарлармен жалғастырыңыз!');
+  showLecture(id);
+}
+
+// ============================================================
+// SEMINAR
+// ============================================================
+function buildSeminar(s){
+  const done=isDone('sem_'+s.id);
+  let tHtml=s.tasks.map((t,i)=>`
+    <div class="task">
+      <div class="t-row"><div class="t-num">${i+1}</div><div class="t-name">${t.name}</div></div>
+      <div class="t-desc">${t.desc}</div>
+      <div class="t-scenario">${t.scenario}</div>
+      <div class="t-q">❓ ${t.q}</div>
+      <textarea class="t-ans" placeholder="Жауабыңызды жазыңыз..."></textarea>
+    </div>`).join('');
+
+  let qHtml=buildQuiz(s);
+
+  return `<div class="sem-card">
+    <div class="sem-head">
+      <span class="sem-badge">${s.id}</span>
+      <div class="sem-htitle">${s.title}</div>
+    </div>
+    <div class="sem-body">
+      <div class="sem-goal">🎯 <span><strong>Мақсат:</strong> ${s.goal}</span></div>
+      <div class="task-hdr">📋 ТАПСЫРМАЛАР</div>
+      ${tHtml}
+      ${qHtml}
+      ${buildTierTasks(s.id, s.title)}
+      <div style="margin-top:20px">
+        <button class="btn-open" style="padding:12px 28px" onclick="completeSem('${s.id}')">
+          ${done?'✓ Аяқталды':'Семинарды аяқтау →'}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function completeSem(sid){
+  markDone('sem_'+sid);
+  buildSidebar();
+  showCongrats('🏆','Семинар аяқталды!','Жарайсыз! Семинарды сәтті аяқтадыңыз. Тест тапсырыңыз!');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function buildQuiz(s){
+  const qid='q_'+s.id;
+  const qhtml=s.quiz.map((q,qi)=>
+    `<div class="qitem" id="${qid}_${qi}">
+      <div class="q-text">${qi+1}. ${q.q}</div>
+      <ul class="q-opts">${q.opts.map((o,oi)=>
+        `<li class="q-opt" onclick="selectOpt('${qid}',${qi},${oi},${q.a})" id="${qid}_${qi}_${oi}">
+          <span class="opt-l">${['A','B','C','D'][oi]}</span>${o}
+        </li>`).join('')}
+      </ul>
+    </div>`).join('');
+  
+  return `<div class="quiz-wrap">
+    <div class="quiz-h">📝 Тест</div>
+    <div class="quiz-m">${s.quiz.length} сұрақ • 75% өту шегі</div>
+    ${qhtml}
+    <div class="quiz-actions">
+      <button class="btn-check" onclick="checkQuiz('${s.id}','${qid}',${s.quiz.length})">Тексеру →</button>
+      <button class="btn-retry" onclick="retryQuiz('${qid}',${s.quiz.length})">↺ Қайталау</button>
+    </div>
+    <div class="quiz-result" id="res_${qid}"></div>
+  </div>`;
+}
+
+function selectOpt(qid,qi,oi,correct){
+  // Clear prev selection for this question
+  document.querySelectorAll(`[id^="${qid}_${qi}_"]`).forEach(el=>el.classList.remove('sel'));
+  const el=document.getElementById(`${qid}_${qi}_${oi}`);
+  if(el){
+    el.classList.add('sel');
+    if(!quizAnswers[qid])quizAnswers[qid]={};
+    quizAnswers[qid][qi]={sel:oi,correct};
+  }
+}
+
+function checkQuiz(sid,qid,total){
+  const ans=quizAnswers[qid]||{};
+  let score=0;
+  for(let i=0;i<total;i++){
+    const a=ans[i];
+    const qEl=document.getElementById(`${qid}_${i}`);
+    if(a){
+      if(a.sel===a.correct){score++;if(qEl)qEl.classList.add('correct');}
+      else{if(qEl)qEl.classList.add('wrong');}
+      // Mark options
+      const selEl=document.getElementById(`${qid}_${i}_${a.sel}`);
+      const okEl=document.getElementById(`${qid}_${i}_${a.correct}`);
+      if(selEl&&a.sel!==a.correct)selEl.classList.add('bad');
+      if(okEl)okEl.classList.add('ok');
+    }
+  }
+  const pct=Math.round(score/total*100);
+  const pass=pct>=75;
+  const resEl=document.getElementById('res_'+qid);
+  resEl.className='quiz-result '+(pass?'pass':'fail');
+  resEl.style.display='block';
+  resEl.innerHTML=`<span class="r-pct ${pass?'pass':'fail'}">${pct}%</span>
+    <div class="r-msg">${score}/${total} дұрыс. ${pass?'🎉 Тест тапсырылды! Семинарды аяқтаңыз.':'❌ 75%-дан жоғары болу керек. Қайталаңыз.'}</div>`;
+  if(pass){
+    markDone('quiz_'+sid);
+    setTimeout(()=>showCongrats('🎯','Тест тапсырылды!',`Тамаша! ${pct}% нәтиже. Жарайсыз!`),400);
+  }
+  resEl.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function retryQuiz(qid,total){
+  quizAnswers[qid]={};
+  for(let i=0;i<total;i++){
+    const qEl=document.getElementById(`${qid}_${i}`);
+    if(qEl){qEl.classList.remove('correct','wrong');}
+    ['A','B','C','D'].forEach((_,oi)=>{
+      const o=document.getElementById(`${qid}_${i}_${oi}`);
+      if(o)o.classList.remove('sel','ok','bad');
+    });
+  }
+  const resEl=document.getElementById('res_'+qid);
+  if(resEl){resEl.style.display='none';}
+}
+
+
+// ============================================================
+// TIER TASKS DATA - Деңгейлік тапсырмалар
+// ============================================================
+const TIER_TASKS = {
+  '1a': {
+    t1:[{q:'Кесте толтыру',d:'Өнеркәсіптік роботтың 2 артықшылығын жазыңыз.'},{q:'Анықтама',d:'Roomba роботының функциясын бір сөйлеммен сипаттаңыз.'}],
+    t2:[{q:'Салыстыру',d:'Медициналық және ауыл шаруашылық роботтарын 3 белгі бойынша салыстырыңыз.'},{q:'Мысал ойлап табу',d:'Мектепке арналған робот идеясын ұсыныңыз және функцияларын атаңыз.'}],
+    t3:[{q:'Жоба жоспары',d:'2050 жылы Қазақстан мектептері үшін робот жасаңыз: функциялары, бюджеті, қауіпсіздік мәселелері.'},{q:'Зерттеу',d:'WRO жарысына қатысу үшін команда құраңыз: рольдер, жоспар, мақсат.'}]
+  },
+  '1b': {
+    t1:[{q:'Тізім',d:'Arduino-ның 2 артықшылығын жазыңыз.'},{q:'Анықтама',d:'Scratch не үшін қолданылады?'}],
+    t2:[{q:'Салыстыру',d:'Arduino мен Raspberry Pi-ді баға, мүмкіндік, жас бойынша салыстырыңыз.'},{q:'Зерттеу',d:'Тегін 3 онлайн платформа тауып, мақсаттарын жазыңыз.'}],
+    t3:[{q:'Ұсыныс',d:'200,000 теңге бюджетімен мектепке робот клубы ашу жоспарын жасаңыз (платформа, жабдық, кесте).'},{q:'Баяндама',d:'Scratch пен Python-ды мектепте оқыту тиімділігін дәлелдеңіз.'}]
+  },
+  '2a': {
+    t1:[{q:'Хронология',d:'1954-2000 жылдар аралығындағы 3 маңызды оқиғаны атаңыз.'},{q:'Анықтама',d:'Cobots дегеніміз не — бір сөйлеммен.'}],
+    t2:[{q:'Талдау',d:'Boston Dynamics Spot пен Tesla Optimus роботтарын салыстырыңыз.'},{q:'Болжам',d:'2040 жылы өнеркәсіпте роботтардың рөлі қандай болады?'}],
+    t3:[{q:'Инвестиция',d:'Робот нарығының 5 саласын зерттеп, 10 жылдық болжам жасаңыз.'},{q:'Эссе',d:'«Роботтар адамды алмастыра ма?» тақырыбына 300 сөз аргументті эссе жазыңыз.'}]
+  },
+  '2b': {
+    t1:[{q:'Тізім',d:'NAO роботын кім жасады және ол не істейді?'},{q:'Анықтама',d:'Bee-Bot қай жас тобына арналған?'}],
+    t2:[{q:'Салыстыру',d:'5 білім беру роботын бағасы мен жасына қарай кестеге түсіріңіз.'},{q:'Сабақ идеясы',d:'Ozobot арқылы математика сабағын жоспарлаңыз.'}],
+    t3:[{q:'Зерттеу жобасы',d:'«Smart School 2030» концепциясын жасаңыз: роботтар, платформалар, бюджет.'},{q:'Методика',d:'Lego EV3 арқылы алгоритм тақырыбына 45 минуттық сабақ жоспарын толық жазыңыз.'}]
+  },
+  '3a': {
+    t1:[{q:'Мысал',d:'Кір жуатын машинаның механикалық бөлімін атаңыз.'},{q:'Анықтама',d:'Мехатроника терминін өз сөзіңізбен түсіндіріңіз.'}],
+    t2:[{q:'Талдау',d:'Смартфондағы мехатроника компоненттерін анықтаңыз (механика, электроника, бағдарламалау).'},{q:'Жоба',d:'Автоматты есік жүйесін мехатроника тұрғысынан сипаттаңыз.'}],
+    t3:[{q:'Жүйе жобасы',d:'«Ақылды мектеп» үшін мехатроника жүйесін жасаңыз: компоненттер, схема, пайда.'},{q:'Зерттеу',d:'ABS тежеу жүйесін толық талдаңыз: кіріс, өңдеу, шығыс, кері байланыс.'}]
+  },
+  '3b': {
+    t1:[{q:'Анықтама',d:'IoT нені білдіреді және мысал келтіріңіз.'},{q:'Тізім',d:'Smart Home-ның 3 мүмкіндігін атаңыз.'}],
+    t2:[{q:'Жоба',d:'Алматы пәтері үшін $500 бюджетпен Smart Home жоспарлаңыз.'},{q:'Схема',d:'IoT деректер тізбегін: жинау → беру → өңдеу → ұсыну сатылары бойынша суреттеңіз.'}],
+    t3:[{q:'Зерттеу',d:'Қала ауа сапасын бақылайтын IoT жүйесін толық жобалаңыз: датчиктер, желі, серверден деректерді пайдаланушыға жеткізу.'},{q:'Этика',d:'Smart Home деректер приватностын қалай қорғауға болады? GDPR талаптарымен байланыстырыңыз.'}]
+  }
+};
+
+// Generate tier tasks for any seminar not in TIER_TASKS using generic structure
+function getTierTasks(semId, semTitle) {
+  if(TIER_TASKS[semId]) return TIER_TASKS[semId];
+  return {
+    t1:[
+      {q:'Негізгі ұғым', d:`«${semTitle}» тақырыбындағы 2 маңызды терминді анықтаңыз.`},
+      {q:'Мысал', d:'Тақырыптан нақты бір мысал келтіріңіз.'}
+    ],
+    t2:[
+      {q:'Салыстыру', d:`${semTitle} тақырыбын алдыңғы тақырыппен салыстырыңыз (2-3 айырмашылық).`},
+      {q:'Қолдану', d:'Осы білімді нақты мәселе шешуде қалай қолдануға болады?'}
+    ],
+    t3:[
+      {q:'Жоба идеясы', d:`${semTitle} тақырыбы бойынша мектеп жобасын жоспарлаңыз: мақсат, кезеңдер, күтілетін нәтиже.`},
+      {q:'Зерттеу', d:'Тақырып бойынша ғылыми немесе өнеркәсіптік жетістіктерді зерттеп, жазыңыз.'}
+    ]
+  };
+}
+
+function buildTierTasks(semId, semTitle) {
+  const tiers = getTierTasks(semId, semTitle);
+  const uid = semId.replace(/[^a-z0-9]/gi,'_');
+  let html = `<div class="tier-wrap">
+  <div class="tier-h">📊 Деңгейлік тапсырмалар</div>
+  <div class="tier-sub">Өз деңгейіңізді таңдаңыз: 🟢 Базалық | 🔵 Орта | 🟡 Жоғары</div>
+  <div class="tier-tabs">
+    <div class="tier-tab t1 active" onclick="switchTier('${uid}',1,this)">🟢 Базалық</div>
+    <div class="tier-tab t2" onclick="switchTier('${uid}',2,this)">🔵 Орта</div>
+    <div class="tier-tab t3" onclick="switchTier('${uid}',3,this)">🟡 Жоғары</div>
+  </div>`;
+
+  ['t1','t2','t3'].forEach((t,ti)=>{
+    const levelLabel = ['🟢 Базалық деңгей','🔵 Орта деңгей','🟡 Жоғары деңгей'][ti];
+    html += `<div id="tier_${uid}_${ti+1}" class="tier-panel${ti===0?' active':''}">`;
+    (tiers[t]||[]).forEach((task,i)=>{
+      html += `<div class="tier-card ${t}">
+        <div class="tier-label">${levelLabel} — Тапсырма ${i+1}</div>
+        <div class="tier-q">${task.q}</div>
+        <div class="tier-desc">${task.d}</div>
+        <textarea class="tier-ans" placeholder="Жауабыңызды осында жазыңыз..."></textarea>
+        <button class="btn-tier-done" onclick="saveTierAns(this)">💾 Сақтау</button>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function switchTier(uid, level, el) {
+  const wrap = el.closest('.tier-wrap');
+  wrap.querySelectorAll('.tier-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  wrap.querySelectorAll('.tier-panel').forEach(p=>p.classList.remove('active'));
+  const panel = wrap.querySelector('#tier_'+uid+'_'+level);
+  if(panel) panel.classList.add('active');
+}
+
+function saveTierAns(btn) {
+  const card = btn.closest('.tier-card');
+  const ans = card.querySelector('textarea').value.trim();
+  if(!ans){showToast('Жауап жазыңыз!');return;}
+  btn.textContent = '✅ Сақталды';
+  btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+  btn.disabled = true;
+  showToast('Тапсырма сақталды! ✅');
+  setTimeout(()=>showCongrats('📊','Тапсырма орындалды!','Деңгейлік тапсырманы аяқтадыңыз! Жарайсыз!'),300);
+}
+
+// ============================================================
+// CONGRATS
+// ============================================================
+function showCongrats(icon,title,sub){
+  document.getElementById('cg-icon').textContent=icon;
+  document.getElementById('cg-title').textContent=title;
+  document.getElementById('cg-sub').textContent=sub;
+  document.getElementById('cg-overlay').classList.add('show');
+}
+function closeCongrats(){document.getElementById('cg-overlay').classList.remove('show');}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ============================================================
+// AI WIDGET
+// ============================================================
+function toggleAI(){document.getElementById('ai-panel').classList.toggle('open');}
+function sendAI(){
+  const inp=document.getElementById('ai-inp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  addAIMsg(msg,'user');
+  inp.value='';
+  setTimeout(()=>addAIMsg(getAIReply(msg),'bot'),500);
+}
+
+function addAIMsg(text,type){
+  const msgs=document.getElementById('ai-msgs');
+  const div=document.createElement('div');
+  div.className='ai-msg '+type;
+  div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function getAIReply(q){
+  q=q.toLowerCase();
+  if(q.includes('arduino'))return'Arduino — ашық бастапқы кодты микроконтроллер. Оны C/C++ тілінде программалауға болады. setup() бір рет, loop() үнемі орындалады.';
+  if(q.includes('датчик')||q.includes('sensor'))return'Датчиктер физикалық шаманы электр сигналға айналдырады. HC-SR04 қашықтық, DHT11 температура, LDR жарық, PIR қозғалыс өлшейді.';
+  if(q.includes('мотор'))return'DC мотор — жылдам айналыс, L298N драйвері керек. Серво — 0-180° нақты бұрыш. Шаговый — нақты қадам, 3D принтерде.';
+  if(q.includes('pbl')||q.includes('жоба'))return'PBL — Project-based Learning. Оқушылар нақты мәселені шешетін жоба жасайды. Design Thinking: Empathize→Define→Ideate→Prototype→Test.';
+  if(q.includes('scratch')||q.includes('блок'))return'Scratch — MIT жасаған визуалды программалау платформасы. 8-16 жасқа арналған. mBlock арқылы Arduino-ны Scratch-пен программалауға болады.';
+  if(q.includes('ai')||q.includes('интеллект'))return'AI + Робот: Tesla Autopilot — компьютерлік көру, OpenCV — бет анықтау, TinyML — Arduino-да AI. Edge Impulse платформасын қолданыңыз.';
+  if(q.includes('бағалау')||q.includes('тест'))return'ҚБ — оқу процесінде прогресті бақылау (баға жоқ). ЖБ — тоқсан соңы нәтиже бағалау. Rubric — нақты критерийлермен бағалау кестесі.';
+  if(q.includes('қауіпсіздік'))return'Arduino қауіпсіздігі: LED-ті резистормен қосыңыз, мотор L298N арқылы, полярлықты тексеріңіз, 220В-тан алшақ болыңыз!';
+  if(q.includes('сәлем')||q.includes('привет'))return'Сәлем! Мен NOVA — RoboEdu платформасының AI көмекшісі. Дәріс, тапсырма немесе Arduino туралы сұрақ қой! 🤖';
+  return'Қызықты сұрақ! Дәріс материалдарын қараңыз немесе Arduino.cc, YouTube.com/arduino арналарынан кеңірек зерттеңіз. Тағы сұрақ бар ма? 😊';
+}
+
+// Demo login (тіркелмей кіру)
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const rl=document.getElementById('ov-reg');
+    const ll=document.getElementById('ov-login');
+    if(rl&&rl.classList.contains('open'))doReg();
+    if(ll&&ll.classList.contains('open'))doLogin();
+  }
+});
+</script>
+</body>
+</html>
